@@ -79,12 +79,12 @@ function NavLinks({ pathname }: { pathname: string }) {
 
 function Actions() {
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-1">
       <button type="button" aria-label="Search" className={iconButtonClass}>
         <Search className="size-5" strokeWidth={1.75} />
       </button>
 
-      <Profile />
+      <Profile className="mx-0.5" />
 
       <button
         type="button"

@@ -1,9 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { User } from "lucide-react"
 import * as React from "react"
 
+import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "cn"
 
@@ -22,17 +22,16 @@ function roleLabel(role: string | null | undefined) {
   return "Buyer"
 }
 
-const iconClass =
-  "flex size-9 items-center justify-center rounded-full outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-
 /**
- * Account control in the header. Signed out -> person icon linking to
- * sign-in. Signed in -> avatar with the member's name and role.
+ * Header account control.
+ * Signed in  -> avatar icon only, name and role exposed to screen readers.
+ * Signed out -> "Sign in" and "Register" buttons.
  */
 export function Profile({ className }: { className?: string }) {
   const { data, isPending } = authClient.useSession()
   const user = data?.user
 
+  // Skeleton keeps the header height stable while the session resolves.
   if (isPending) {
     return (
       <span
@@ -44,17 +43,24 @@ export function Profile({ className }: { className?: string }) {
 
   if (!user) {
     return (
-      <Link
-        href="/sign-in"
-        aria-label="Sign in"
-        className={cn(iconClass, className)}
-      >
-        <User className="size-5" strokeWidth={1.75} />
-      </Link>
+      <div className={cn("flex items-center gap-2", className)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          render={<Link href="/sign-in" />}
+        >
+          Sign in
+        </Button>
+        <Button size="sm" render={<Link href="/sign-up" />}>
+          Register
+        </Button>
+      </div>
     )
   }
 
-  const label = `${user.name ?? user.email}${user.role ? ` — ${roleLabel(user.role)}` : ""}`
+  const label = `${user.name ?? user.email}${
+    user.role ? ` — ${roleLabel(user.role)}` : ""
+  }`
 
   return (
     <span
