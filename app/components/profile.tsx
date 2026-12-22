@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -108,26 +109,29 @@ export function Profile({ className }: { className?: string }) {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-60">
-        <DropdownMenuLabel className="px-2 py-1.5">
-          <span className="flex flex-col gap-0.5">
-            <span className="truncate text-sm font-semibold text-foreground">
-              {user.name || user.email}
+        {/* Base UI's GroupLabel requires a Group ancestor (error #31). */}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2 py-1.5">
+            <span className="flex flex-col gap-0.5">
+              <span className="truncate text-sm font-semibold text-foreground">
+                {user.name || user.email}
+              </span>
+              <span className="truncate text-xs text-muted-foreground">
+                {user.email}
+              </span>
+              <span
+                className={cn(
+                  "mt-1.5 w-fit rounded px-1.5 py-0.5 text-[11px] font-medium",
+                  user.role === "admin"
+                    ? "bg-red-500/10 text-red-600 dark:text-red-400"
+                    : "bg-orange-500/10 text-orange-600 dark:text-orange-400"
+                )}
+              >
+                {roleLabel(user.role)}
+              </span>
             </span>
-            <span className="truncate text-xs text-muted-foreground">
-              {user.email}
-            </span>
-            <span
-              className={cn(
-                "mt-1.5 w-fit rounded px-1.5 py-0.5 text-[11px] font-medium",
-                user.role === "admin"
-                  ? "bg-red-500/10 text-red-600 dark:text-red-400"
-                  : "bg-orange-500/10 text-orange-600 dark:text-orange-400"
-              )}
-            >
-              {roleLabel(user.role)}
-            </span>
-          </span>
-        </DropdownMenuLabel>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 
