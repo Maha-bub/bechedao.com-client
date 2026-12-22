@@ -1,7 +1,7 @@
 import { createAuthClient } from "better-auth/react"
-export const authClient = createAuthClient({
-    /** The base URL of the server (optional if you're using the same domain) */
-    baseURL: process.env.NEXT_PUBLIC_BASE_URL as string,
-})
 
-export const { signIn, signUp, useSession } = createAuthClient();
+// Single client. Same-origin by default, so no baseURL override is needed —
+// the auth handler is mounted at /api/auth in this app.
+export const authClient = createAuthClient()
+
+export const { signIn, signUp, signOut, useSession } = authClient
