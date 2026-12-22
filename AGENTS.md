@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -40,6 +40,16 @@ Single-package Next.js app (no monorepo, no tests, no CI). `package-lock.json` i
 
 - Server: `lib/auth.ts` constructs `new MongoClient(process.env.MONGODB_CLIENT_URI)` at module top level and uses `mongodbAdapter` on db `bechedaoDB`; `app/api/auth/[...all]/route.ts` exposes it via `toNextJsHandler(auth)` (GET/POST). Importing `lib/auth` at all executes that construction — env must be set.
 - Client bug in `lib/auth-client.ts`: `authClient` is created with `baseURL: process.env.NEXT_PUBLIC_BASE_URL`, but the exported `signIn`/`signUp`/`useSession` come from a second `createAuthClient()` with no arguments — fix/consolidate when working on auth instead of adding a third client.
-- Env names in code vs `.env` currently mismatch: code reads `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` (`lib/auth.ts`) and `NEXT_PUBLIC_BASE_URL` (`lib/auth-client.ts`); `.env` instead defines `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_API_BASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_BASE_URL`, `MONGODB_CLIENT_URI`, and Stripe keys. Google/Stripe/`NEXT_PUBLIC_API_BASE_URL` have no code references yet. Reconcile names before expecting auth or a fresh clone to run.
+- Env wiring (verified): `lib/auth.ts` reads `MONGODB_CLIENT_URI`, `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`, and passes `BETTER_AUTH_BASE_URL` explicitly as `baseURL` — better-auth only auto-reads `BETTER_AUTH_URL`, which is not in `.env`. `lib/auth-client.ts` is a single same-origin client (no `baseURL`). `NEXT_PUBLIC_API_BASE_URL` and the Stripe keys are still unreferenced by any code.
+- Better Auth `role` lives in `user.additionalFields` (`lib/auth.ts`), default `buyer`. The client needs `inferAdditionalFields<typeof auth>()` (`lib/auth-client.ts`) or `signUp.email({ role })` and `session.user.role` will not typecheck. Public signup offers `buyer`/`seller` only; `admin` is assigned manually in the DB.
+- Auth routes: `app/(auth)/sign-in`, `app/(auth)/sign-up`, plus `app/api/auth/[...all]`. Site chrome is `app/components/header.tsx` (3 zones: logo · nav · actions) and `app/components/profile.tsx` (session-aware account control), both mounted in `app/layout.tsx`. Header nav targets (`/shop`, `/collection`, `/blogs`, `/pages`, `/deals`) have no pages yet.
 - `.env*` is gitignored — never commit secret values; only variable names belong in docs.
 
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
