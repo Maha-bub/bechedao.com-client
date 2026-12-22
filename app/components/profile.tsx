@@ -1,11 +1,22 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "cn"
+import { LogOut } from "lucide-react"
 
 function initials(name: string | null | undefined) {
   return (name ?? "")
@@ -24,10 +35,11 @@ function roleLabel(role: string | null | undefined) {
 
 /**
  * Header account control.
- * Signed in  -> avatar icon only, name and role exposed to screen readers.
+ * Signed in  -> avatar icon opening a dropdown with profile info + sign out.
  * Signed out -> "Sign in" and "Register" buttons.
  */
 export function Profile({ className }: { className?: string }) {
+  const router = useRouter()
   const { data, isPending } = authClient.useSession()
   const user = data?.user
 
@@ -58,20 +70,76 @@ export function Profile({ className }: { className?: string }) {
     )
   }
 
-  const label = `${user.name ?? user.email}${
-    user.role ? ` — ${roleLabel(user.role)}` : ""
-  }`
+  async function onSignOut() {
+    const { error } = await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          toast.add({
+            type: "success",
+            title: "Signed out",
+            description: "Come back soon.",
+          })
+          router.push("/")
+          router.refresh()
+        },
+      },
+    })
+
+    if (error) {
+      toast.add({
+        type: "error",
+        priority: "high",
+        title: "Couldn't sign out",
+        description: "Try again in a moment.",
+      })
+    }
+  }
 
   return (
-    <span
-      title={label}
-      className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-semibold text-white",
-        className
-      )}
-    >
-      <span aria-hidden="true">{initials(user.name) || "?"}</span>
-      <span className="sr-only">{label}</span>
-    </span>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Account menu for ${user.name ?? user.email}`}
+        className={cn(
+          "flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-semibold text-white outline-none transition-colors hover:bg-orange-600 focus-visible:ring-3 focus-visible:ring-ring/50",
+          className
+        )}
+      >
+        <span aria-hidden="true">{initials(user.name) || "?"}</span>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent align="end" sideOffset={8} className="w-60">
+        <DropdownMenuLabel className="px-2 py-1.5">
+          <span className="flex flex-col gap-0.5">
+            <span className="truncate text-sm font-semibold text-foreground">
+              {user.name || user.email}
+            </span>
+            <span className="truncate text-xs text-muted-foreground">
+              {user.email}
+            </span>
+            <span
+              className={cn(
+                "mt-1.5 w-fit rounded px-1.5 py-0.5 text-[11px] font-medium",
+                user.role === "admin"
+                  ? "bg-red-500/10 text-red-600 dark:text-red-400"
+                  : "bg-orange-500/10 text-orange-600 dark:text-orange-400"
+              )}
+            >
+              {roleLabel(user.role)}
+            </span>
+          </span>
+        </DropdownMenuLabel>
+
+        <DropdownMenuSeparator />
+
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={onSignOut}
+          className="gap-2"
+        >
+          <LogOut aria-hidden="true" className="size-4" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
