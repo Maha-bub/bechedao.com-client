@@ -22,6 +22,7 @@ const NAV: NavItem[] = [
   { href: "/blogs", label: "Blogs" },
   { href: "/pages", label: "Pages", menu: true },
   { href: "/deals", label: "Hot deals", badge: "HOT" },
+  { href: "/dashboard", label: "Dashboard" },
 ]
 
 const iconButtonClass =
@@ -112,6 +113,10 @@ function Actions() {
 
 export function Header() {
   const pathname = usePathname()
+
+  // Dashboard routes render their own app shell (sidebar + top bar),
+  // so the site header would only overlap the fixed sidebar.
+  if (pathname.startsWith("/dashboard")) return null
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
