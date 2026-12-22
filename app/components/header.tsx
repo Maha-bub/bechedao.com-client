@@ -58,7 +58,10 @@ function NavLinks({ pathname }: { pathname: string }) {
               {item.label}
 
               {item.menu ? (
-                <ChevronDown aria-hidden="true" className="size-3.5 opacity-60" />
+                <ChevronDown
+                  aria-hidden="true"
+                  className="size-3.5 opacity-60"
+                />
               ) : null}
 
               {item.badge ? (
