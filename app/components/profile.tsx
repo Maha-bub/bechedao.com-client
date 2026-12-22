@@ -1,11 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { User } from "lucide-react"
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "cn"
 
@@ -24,74 +22,50 @@ function roleLabel(role: string | null | undefined) {
   return "Buyer"
 }
 
-export function Profile({ className }: { className?: string }) {
-  const router = useRouter()
-  const { data, isPending } = authClient.useSession()
-  const [signingOut, setSigningOut] = React.useState(false)
+const iconClass =
+  "flex size-9 items-center justify-center rounded-full outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 
+/**
+ * Account control in the header. Signed out -> person icon linking to
+ * sign-in. Signed in -> avatar with the member's name and role.
+ */
+export function Profile({ className }: { className?: string }) {
+  const { data, isPending } = authClient.useSession()
   const user = data?.user
 
-  async function onSignOut() {
-    setSigningOut(true)
-    await authClient.signOut()
-    router.push("/")
-    router.refresh()
-  }
-
-  // Skeleton keeps the header height stable while the session resolves.
   if (isPending) {
     return (
-      <div
+      <span
         aria-hidden="true"
-        className={cn("flex items-center gap-2", className)}
-      >
-        <span className="hidden h-8 w-24 animate-pulse rounded-lg bg-muted sm:block" />
-        <span className="size-8 animate-pulse rounded-full bg-muted" />
-      </div>
+        className={cn("size-9 animate-pulse rounded-full bg-muted", className)}
+      />
     )
   }
 
   if (!user) {
     return (
-      <div className={cn("flex items-center gap-2", className)}>
-        <Button variant="ghost" size="sm" render={<Link href="/sign-in" />}>
-          Sign in
-        </Button>
-        <Button size="sm" render={<Link href="/sign-up" />}>
-          Register
-        </Button>
-      </div>
+      <Link
+        href="/sign-in"
+        aria-label="Sign in"
+        className={cn(iconClass, className)}
+      >
+        <User className="size-5" strokeWidth={1.75} />
+      </Link>
     )
   }
 
+  const label = `${user.name ?? user.email}${user.role ? ` — ${roleLabel(user.role)}` : ""}`
+
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <div className="hidden flex-col items-end leading-tight sm:flex">
-        <span className="max-w-32 truncate text-sm font-medium">
-          {user.name}
-        </span>
-        <span className="text-xs text-muted-foreground">{user.email}</span>
-      </div>
-
-      <Badge variant="secondary" className="hidden sm:inline-flex">
-        {roleLabel(user.role)}
-      </Badge>
-
-      <span
-        aria-hidden="true"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground"
-      >
-        {initials(user.name) || "?"}
-      </span>
-
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={onSignOut}
-        disabled={signingOut}
-      >
-        {signingOut ? "Signing out…" : "Sign out"}
-      </Button>
-    </div>
+    <span
+      title={label}
+      className={cn(
+        "flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-semibold text-white",
+        className
+      )}
+    >
+      <span aria-hidden="true">{initials(user.name) || "?"}</span>
+      <span className="sr-only">{label}</span>
+    </span>
   )
 }
