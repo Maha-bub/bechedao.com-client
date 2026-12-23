@@ -133,6 +133,7 @@ export function CategoryEditForm({ category }: { category: { _id: string; name: 
     const form = new FormData(event.currentTarget)
     const result = await updateCategory(category._id, { name: String(form.get("name")), description: String(form.get("description")) })
     setMessage(result.message)
+    toast.add({ type: result.success ? "success" : "error", title: result.success ? "Category updated" : "Update failed", description: result.message })
     if (result.success) router.refresh()
   }
   return <form onSubmit={submit} className="flex flex-wrap gap-2"><input name="name" defaultValue={category.name} className="w-32 rounded-lg border bg-background px-2 py-1 text-xs"/><input name="description" defaultValue={category.description} className="min-w-32 flex-1 rounded-lg border bg-background px-2 py-1 text-xs"/><button className="rounded-lg border px-3 py-1 text-xs font-semibold">Save</button>{message && <span className="w-full text-xs">{message}</span>}</form>
@@ -147,10 +148,12 @@ export function CategoryForm() {
   const [message, setMessage] = useState("")
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
     const result = await createCategory({ name: String(form.get("name")), description: String(form.get("description")) })
     setMessage(result.message)
-    if (result.success) { event.currentTarget.reset(); router.refresh() }
+    toast.add({ type: result.success ? "success" : "error", title: result.success ? "Category created" : "Create failed", description: result.message })
+    if (result.success) { formElement.reset(); router.refresh() }
   }
   return <form onSubmit={submit} className="grid gap-3 rounded-xl border p-4 sm:grid-cols-[1fr_2fr_auto]"><input name="name" required minLength={2} placeholder="Category name" className="rounded-lg border bg-background px-3 py-2 text-sm"/><input name="description" placeholder="Short description" className="rounded-lg border bg-background px-3 py-2 text-sm"/><button className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Add category</button>{message && <p className="text-xs sm:col-span-3">{message}</p>}</form>
 }

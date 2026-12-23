@@ -35,6 +35,8 @@ export type Order = {
   status: string
   paymentStatus: string
   createdAt: string
+  buyer?: { name?: string; email?: string; role?: string } | null
+  seller?: { name?: string; email?: string; role?: string } | null
 }
 
 export type DashboardStats = Record<string, unknown>
