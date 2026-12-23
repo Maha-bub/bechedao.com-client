@@ -5,17 +5,17 @@ import { RoleDashboard } from "@/app/components/dashboard/role-dashboard"
 import { auth } from "@/lib/auth"
 import { normalizeRole } from "@/lib/dashboard"
 
-// Buyer dashboard — only buyers land here; other roles go to their own.
-export default async function BuyerDashboardPage() {
+// User dashboard — only users land here; other roles go to their own.
+export default async function UserDashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) redirect("/sign-in")
 
   const role = normalizeRole(session.user.role)
-  if (role !== "buyer") redirect(`/dashboard/${role}`)
+  if (role !== "user") redirect(`/dashboard/${role}`)
 
   return (
     <RoleDashboard
-      role="buyer"
+      role="user"
       name={session.user.name ?? ""}
       email={session.user.email}
     />

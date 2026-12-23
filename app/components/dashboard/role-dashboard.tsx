@@ -22,7 +22,7 @@ function firstName(name: string | null | undefined, email: string) {
 }
 
 /**
- * Role-based dashboard body shared by /dashboard/buyer,
+ * Role-based dashboard body shared by /dashboard/user,
  * /dashboard/seller and /dashboard/admin.
  */
 export function RoleDashboard({

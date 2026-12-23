@@ -6,7 +6,7 @@ import { normalizeRole } from "@/lib/dashboard"
 
 /**
  * /dashboard is the entry point: check the session, work out the role
- * and send the user to their own dashboard (/dashboard/buyer,
+ * and send the user to their own dashboard (/dashboard/user,
  * /dashboard/seller or /dashboard/admin).
  */
 export default async function DashboardPage() {

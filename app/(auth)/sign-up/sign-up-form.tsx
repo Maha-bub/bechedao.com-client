@@ -13,9 +13,10 @@ import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 
 type Notice = { title: string; description: string }
-type Role = "buyer" | "seller"
+type Role = "user" | "seller"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/
 
 function validate(form: FormData): Notice | null {
   const firstName = String(form.get("firstName") ?? "").trim()
@@ -31,11 +32,15 @@ function validate(form: FormData): Notice | null {
 
   const password = String(form.get("password") ?? "")
   if (!password) return { title: "Password", description: "Choose a password." }
-  if (password.length < 8)
-    return { title: "Password", description: "Use at least 8 characters." }
+  if (!PASSWORD_RE.test(password))
+    return {
+      title: "Password",
+      description:
+        "Use at least 6 characters with one uppercase and one lowercase letter.",
+    }
 
   const role = String(form.get("role") ?? "")
-  if (role !== "buyer" && role !== "seller")
+  if (role !== "user" && role !== "seller")
     return { title: "Account type", description: "Choose how you'll use BecheDao." }
 
   return null
@@ -86,7 +91,10 @@ export function SignUpForm() {
           type: "error",
           priority: "high",
           title: "Couldn't create account",
-          description: serverMessage(error.code, "Try again in a moment."),
+          description:
+            serverMessage(error.code, "") ||
+            error.message ||
+            "Try again in a moment.",
         })
         return
       }
@@ -208,15 +216,15 @@ export function SignUpForm() {
 
         <RadioGroup
           name="role"
-          defaultValue="buyer"
+          defaultValue="user"
           aria-label="Account type"
           className="flex flex-wrap items-center gap-4 pt-1"
         >
           <Label
-            htmlFor="role-buyer"
+            htmlFor="role-user"
             className="flex cursor-pointer items-center gap-2 text-sm font-normal"
           >
-            <RadioGroupItem id="role-buyer" value="buyer" />
+            <RadioGroupItem id="role-user" value="user" />
             I want to buy
           </Label>
           <Label

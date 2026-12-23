@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-export type Role = "buyer" | "seller" | "admin"
+export type Role = "user" | "seller" | "admin"
 
 export type DashboardSection = {
   slug: string
@@ -29,13 +29,13 @@ export type StatCard = {
   hint: string
 }
 
-/** Anything that is not a known role falls back to the buyer dashboard. */
+/** Anything that is not a known role falls back to the user dashboard. */
 export function normalizeRole(role: string | null | undefined): Role {
-  return role === "seller" || role === "admin" ? role : "buyer"
+  return role === "seller" || role === "admin" ? role : "user"
 }
 
 export const ROLE_LABEL: Record<Role, string> = {
-  buyer: "Buyer",
+  user: "User",
   seller: "Seller",
   admin: "Admin",
 }
@@ -63,7 +63,7 @@ const SETTINGS_SECTION: DashboardSection = {
 
 /** Role-based sidebar navigation. Every slug maps to /dashboard/[slug]. */
 export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
-  buyer: [
+  user: [
     {
       slug: "orders",
       label: "My orders",
@@ -118,7 +118,7 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       slug: "users",
       label: "Users",
       icon: Users,
-      description: "Buyer, seller and admin accounts.",
+      description: "User, seller and admin accounts.",
     },
     {
       slug: "products",
@@ -145,7 +145,7 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
 
 /** Overview stats per role — placeholders until real data is wired up. */
 export const OVERVIEW_STATS: Record<Role, StatCard[]> = {
-  buyer: [
+  user: [
     { label: "Orders", value: "0", hint: "No orders yet" },
     { label: "Wishlist", value: "0", hint: "Nothing saved yet" },
     { label: "Messages", value: "0", hint: "No messages yet" },
