@@ -3,14 +3,13 @@ import {
   Boxes,
   Heart,
   LayoutDashboard,
-  MessagesSquare,
   Package,
-  Settings,
   ShoppingBag,
   Tag,
   User,
   Users,
-  Wallet,
+  Star,
+  Store,
   type LucideIcon,
 } from "lucide-react"
 
@@ -40,6 +39,9 @@ export const ROLE_LABEL: Record<Role, string> = {
   admin: "Admin",
 }
 
+export const dashboardSectionHref = (role: Role, slug: string) =>
+  slug ? `/dashboard/${role}/${slug}` : `/dashboard/${role}`
+
 export const OVERVIEW_SECTION: DashboardSection = {
   slug: "",
   label: "Overview",
@@ -52,13 +54,6 @@ const PROFILE_SECTION: DashboardSection = {
   label: "Profile",
   icon: User,
   description: "Your account details — view, edit or delete your account.",
-}
-
-const SETTINGS_SECTION: DashboardSection = {
-  slug: "settings",
-  label: "Settings",
-  icon: Settings,
-  description: "Manage your account preferences.",
 }
 
 /** Role-based sidebar navigation. Every slug maps to /dashboard/[slug]. */
@@ -76,14 +71,9 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       icon: Heart,
       description: "Items you've saved for later.",
     },
-    {
-      slug: "messages",
-      label: "Messages",
-      icon: MessagesSquare,
-      description: "Chats with sellers about your orders.",
-    },
+    { slug: "reviews", label: "My reviews", icon: Star, description: "Reviews you have written." },
+    { slug: "become-seller", label: "Become a seller", icon: Store, description: "Apply to sell on the marketplace." },
     PROFILE_SECTION,
-    SETTINGS_SECTION,
   ],
   seller: [
     {
@@ -92,26 +82,9 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       icon: Tag,
       description: "Products you've put up for sale.",
     },
-    {
-      slug: "orders",
-      label: "Orders",
-      icon: Package,
-      description: "Orders buyers placed on your listings.",
-    },
-    {
-      slug: "earnings",
-      label: "Earnings",
-      icon: Wallet,
-      description: "Your payouts and sales revenue.",
-    },
-    {
-      slug: "messages",
-      label: "Messages",
-      icon: MessagesSquare,
-      description: "Chats with your buyers.",
-    },
+    { slug: "sales", label: "Sales", icon: Package, description: "Orders buyers placed on your listings." },
+    { slug: "purchases", label: "Purchases", icon: ShoppingBag, description: "Orders you have placed as a buyer." },
     PROFILE_SECTION,
-    SETTINGS_SECTION,
   ],
   admin: [
     {
@@ -121,8 +94,8 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       description: "User, seller and admin accounts.",
     },
     {
-      slug: "products",
-      label: "Products",
+      slug: "listings",
+      label: "Listings",
       icon: Boxes,
       description: "Review the products listed on the marketplace.",
     },
@@ -133,13 +106,15 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       description: "Every order across the marketplace.",
     },
     {
-      slug: "reports",
-      label: "Reports",
+      slug: "transactions",
+      label: "Transactions",
       icon: BarChart3,
       description: "Revenue and platform activity.",
     },
+    { slug: "sellers", label: "Seller applications", icon: Store, description: "Review seller applications." },
+    { slug: "categories", label: "Categories", icon: Tag, description: "Manage marketplace categories." },
+    { slug: "reviews", label: "Reviews", icon: Star, description: "Moderate customer reviews." },
     PROFILE_SECTION,
-    SETTINGS_SECTION,
   ],
 }
 
@@ -148,14 +123,14 @@ export const OVERVIEW_STATS: Record<Role, StatCard[]> = {
   user: [
     { label: "Orders", value: "0", hint: "No orders yet" },
     { label: "Wishlist", value: "0", hint: "Nothing saved yet" },
-    { label: "Messages", value: "0", hint: "No messages yet" },
+    { label: "Reviews", value: "0", hint: "No reviews yet" },
     { label: "Spent", value: "$0", hint: "Total spending" },
   ],
   seller: [
     { label: "Listings", value: "0", hint: "Nothing on sale yet" },
     { label: "Orders", value: "0", hint: "No sales yet" },
     { label: "Earnings", value: "$0", hint: "No payouts yet" },
-    { label: "Messages", value: "0", hint: "No messages yet" },
+    { label: "Shipments", value: "0", hint: "No orders to ship" },
   ],
   admin: [
     { label: "Users", value: "0", hint: "Accounts registered" },

@@ -1,7 +1,23 @@
 "use server"
 
 import { apiFetch } from "@/lib/api/core"
-import type { ApiResult, Category, Listing, ListingInput, Order } from "@/lib/types"
+import type { ApiResult, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
+
+export async function getMyProfile(): Promise<ApiResult<UserRecord>> {
+  return apiFetch<UserRecord>("/users/me")
+}
+
+export async function updateMyProfile(input: { phone?: string; address?: string; businessName?: string; businessDescription?: string }): Promise<ApiResult<UserRecord>> {
+  return apiFetch<UserRecord>("/users/me", { method: "PATCH", body: input })
+}
+
+export async function getNotifications(): Promise<ApiResult<Record<string, unknown>[]>> {
+  return apiFetch<Record<string, unknown>[]>("/notifications")
+}
+
+export async function markNotificationRead(id: string): Promise<ApiResult<unknown>> {
+  return apiFetch(`/notifications/${encodeURIComponent(id)}/read`, { method: "PATCH" })
+}
 
 export async function getListings(query = ""): Promise<ApiResult<Listing[]>> {
   return apiFetch<Listing[]>(`/listings${query ? `?${query}` : ""}`, { auth: false })
@@ -32,6 +48,10 @@ export async function createOrder(input: {
 
 export async function getMyOrders(): Promise<ApiResult<Order[]>> {
   return apiFetch<Order[]>("/orders/my")
+}
+
+export async function getOrder(id: string): Promise<ApiResult<Order & { shippingAddress?: string; buyerId?: string; sellerId?: string }>> {
+  return apiFetch(`/orders/${encodeURIComponent(id)}`)
 }
 
 export async function startCheckout(input: {
@@ -79,4 +99,96 @@ export async function createReview(input: {
   comment?: string
 }): Promise<ApiResult<unknown>> {
   return apiFetch("/reviews", { method: "POST", body: input })
+}
+
+export async function getDashboardStats(role: "user" | "seller" | "admin") {
+  return apiFetch<DashboardStats>(`/stats/${role}`)
+}
+
+export async function getMyListings(): Promise<ApiResult<Listing[]>> {
+  return apiFetch<Listing[]>("/listings/mine?limit=50")
+}
+
+export async function updateListing(id: string, input: Partial<ListingInput>): Promise<ApiResult<Listing>> {
+  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}`, { method: "PATCH", body: input })
+}
+
+export async function deleteListing(id: string): Promise<ApiResult<unknown>> {
+  return apiFetch(`/listings/${encodeURIComponent(id)}`, { method: "DELETE" })
+}
+
+export async function getAdminListings(status?: string): Promise<ApiResult<Listing[]>> {
+  const query = new URLSearchParams({ limit: "50" })
+  if (status) query.set("status", status)
+  return apiFetch<Listing[]>(`/listings/admin?${query}`)
+}
+
+export async function setListingStatus(id: string, status: "approved" | "rejected" | "sold"): Promise<ApiResult<Listing>> {
+  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/status`, { method: "PATCH", body: { status } })
+}
+
+export async function setListingFeatured(id: string, featured: boolean): Promise<ApiResult<Listing>> {
+  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/feature`, { method: "PATCH", body: { featured } })
+}
+
+export async function getSellerSales(): Promise<ApiResult<Order[]>> {
+  return apiFetch<Order[]>("/orders/sales?limit=50")
+}
+
+export async function getAdminOrders(): Promise<ApiResult<Order[]>> {
+  return apiFetch<Order[]>("/orders?limit=50")
+}
+
+export async function changeOrderStatus(id: string, action: "cancel" | "shipped" | "delivered" | "refund"): Promise<ApiResult<Order>> {
+  return apiFetch<Order>(`/orders/${encodeURIComponent(id)}/${action}`, { method: "PATCH" })
+}
+
+export async function getMyReviews(): Promise<ApiResult<Review[]>> {
+  return apiFetch<Review[]>("/reviews/my?limit=50")
+}
+
+export async function getAdminReviews(): Promise<ApiResult<Review[]>> {
+  return apiFetch<Review[]>("/reviews?limit=50")
+}
+
+export async function deleteReview(id: string): Promise<ApiResult<unknown>> {
+  return apiFetch(`/reviews/${encodeURIComponent(id)}`, { method: "DELETE" })
+}
+
+export async function getSellerApplications(status?: string): Promise<ApiResult<SellerApplication[]>> {
+  const query = new URLSearchParams({ limit: "50" })
+  if (status) query.set("status", status)
+  return apiFetch<SellerApplication[]>(`/seller-applications?${query}`)
+}
+
+export async function decideSellerApplication(id: string, status: "approved" | "rejected"): Promise<ApiResult<SellerApplication>> {
+  return apiFetch<SellerApplication>(`/seller-applications/${encodeURIComponent(id)}`, { method: "PATCH", body: { status } })
+}
+
+export async function getAdminUsers(): Promise<ApiResult<UserRecord[]>> {
+  return apiFetch<UserRecord[]>("/users?limit=50")
+}
+
+export async function setUserBanned(id: string, banned: boolean): Promise<ApiResult<UserRecord>> {
+  return apiFetch<UserRecord>(`/users/${encodeURIComponent(id)}/ban`, { method: "PATCH", body: { banned } })
+}
+
+export async function promoteUser(id: string, role: "seller" | "admin"): Promise<ApiResult<UserRecord>> {
+  return apiFetch<UserRecord>(`/users/${encodeURIComponent(id)}/promote`, { method: "PATCH", body: { role } })
+}
+
+export async function createCategory(input: { name: string; image?: string; description?: string }): Promise<ApiResult<Category>> {
+  return apiFetch<Category>("/categories", { method: "POST", body: input })
+}
+
+export async function updateCategory(id: string, input: { name?: string; image?: string; description?: string }): Promise<ApiResult<Category>> {
+  return apiFetch<Category>(`/categories/${encodeURIComponent(id)}`, { method: "PATCH", body: input })
+}
+
+export async function deleteCategory(id: string): Promise<ApiResult<unknown>> {
+  return apiFetch(`/categories/${encodeURIComponent(id)}`, { method: "DELETE" })
+}
+
+export async function getAdminPayments(): Promise<ApiResult<Record<string, unknown>[]>> {
+  return apiFetch<Record<string, unknown>[]>("/payments?limit=50")
 }

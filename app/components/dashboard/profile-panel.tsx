@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
+import { updateMyProfile } from "@/lib/api/api"
 import { BadgeCheck, Trash2 } from "lucide-react"
 
 type ProfileUser = {
@@ -32,6 +33,8 @@ type ProfileUser = {
   roleLabel: string
   memberSince: string
   emailVerified: boolean
+  phone: string
+  address: string
 }
 
 function deleteErrorMessage(code: string | undefined, fallback: string) {
@@ -63,6 +66,8 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
   const router = useRouter()
 
   const [name, setName] = React.useState(user.name)
+  const [phone, setPhone] = React.useState(user.phone)
+  const [address, setAddress] = React.useState(user.address)
   const [saving, setSaving] = React.useState(false)
 
   const [open, setOpen] = React.useState(false)
@@ -84,18 +89,21 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
       })
       return
     }
-    if (trimmed === user.name) return
+    if (trimmed === user.name && phone === user.phone && address === user.address) return
 
     setSaving(true)
-    const { error } = await authClient.updateUser({ name: trimmed })
+    const [{ error }, profileResult] = await Promise.all([
+      trimmed === user.name ? Promise.resolve({ error: null }) : authClient.updateUser({ name: trimmed }),
+      updateMyProfile({ phone, address }),
+    ])
     setSaving(false)
 
-    if (error) {
+    if (error || !profileResult.success) {
       toast.add({
         type: "error",
         priority: "high",
         title: "Couldn't update profile",
-        description: error.message || "Try again in a moment.",
+        description: error?.message || profileResult.message || "Try again in a moment.",
       })
       return
     }
@@ -162,7 +170,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
     router.refresh()
   }
 
-  const nameUnchanged = name.trim() === user.name
+  const nameUnchanged = name.trim() === user.name && phone === user.phone && address === user.address
 
   return (
     <div className="flex flex-col gap-6">
@@ -178,7 +186,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
         <CardHeader>
           <CardTitle>Account details</CardTitle>
           <CardDescription>
-            Information tied to your BecheDao account.
+            Information tied to your Bechedaw.com account.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -232,6 +240,14 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
                 autoComplete="name"
                 disabled={saving}
               />
+            </div>
+            <div className="flex flex-1 flex-col gap-2">
+              <Label htmlFor="profile-phone">Phone</Label>
+              <Input id="profile-phone" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={20} disabled={saving} />
+            </div>
+            <div className="flex flex-1 flex-col gap-2">
+              <Label htmlFor="profile-address">Address</Label>
+              <Input id="profile-address" value={address} onChange={(event) => setAddress(event.target.value)} maxLength={300} disabled={saving} />
             </div>
             <Button
               type="submit"

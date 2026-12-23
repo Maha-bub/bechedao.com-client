@@ -1,4 +1,5 @@
 import { headers } from "next/headers"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { AppSidebar } from "@/app/components/dashboard/app-sidebar"
@@ -20,27 +21,19 @@ export default async function DashboardLayout({
   if (!session) redirect("/sign-in")
 
   const role = normalizeRole(session.user.role)
+  const sellerPending = role === "seller" && session.user.sellerStatus !== "approved"
 
   return (
     <SidebarProvider>
-      <AppSidebar
-        role={role}
-        name={session.user.name ?? ""}
-        email={session.user.email}
-      />
+      {!sellerPending && <AppSidebar role={role} name={session.user.name ?? ""} email={session.user.email} />}
 
       <SidebarInset>
         <div className="sticky top-[var(--site-header-h,3.75rem)] z-10 flex h-14 items-center gap-3 border-b bg-background px-4">
-          <SidebarTrigger />
+          {!sellerPending && <SidebarTrigger />}
           <span className="text-sm font-semibold">Dashboard</span>
-          <Badge
-            className="bg-orange-500/10 text-orange-600 dark:text-orange-400"
-          >
-            {ROLE_LABEL[role]}
-          </Badge>
-          <div className="ml-auto">
-            <Profile />
-          </div>
+          <Badge className="bg-orange-500/10 text-orange-600 dark:text-orange-400">{ROLE_LABEL[role]}</Badge>
+          {!sellerPending && <div className="ml-auto"><Profile /></div>}
+          {sellerPending && <Link className="ml-auto text-sm underline" href="/">Back to store</Link>}
         </div>
 
         <div className="flex-1 p-4 md:p-6">{children}</div>

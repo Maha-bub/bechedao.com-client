@@ -20,6 +20,7 @@ import {
 import {
   DASHBOARD_SECTIONS,
   OVERVIEW_SECTION,
+  dashboardSectionHref,
   ROLE_LABEL,
   type Role,
 } from "@/lib/dashboard"
@@ -50,12 +51,12 @@ export function AppSidebar({
 }) {
   const pathname = usePathname()
   // "Overview" lands on the visitor's own role dashboard.
-  const overviewHref = `/dashboard/${role}`
+  const overviewHref = dashboardSectionHref(role, "")
   const items = [
     { section: OVERVIEW_SECTION, href: overviewHref },
     ...DASHBOARD_SECTIONS[role].map((section) => ({
       section,
-      href: `/dashboard/${section.slug}`,
+      href: dashboardSectionHref(role, section.slug),
     })),
   ]
 
