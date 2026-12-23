@@ -78,6 +78,7 @@ export async function applyToBecomeSeller(input: {
   businessName: string
   businessDescription: string
   phone?: string
+  documentUrls?: string[]
 }): Promise<ApiResult<unknown>> {
   return apiFetch("/seller-applications", { method: "POST", body: input })
 }

@@ -98,6 +98,7 @@ export type SellerApplication = {
   status: string
   businessName?: string
   businessDescription?: string
+  documentUrls?: string[]
   phone?: string
   createdAt?: string
   [key: string]: unknown

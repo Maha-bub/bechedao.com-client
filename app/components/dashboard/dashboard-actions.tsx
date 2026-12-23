@@ -68,12 +68,13 @@ export function SellerApplicationForm() {
     event.preventDefault()
     setBusy(true)
     const form = new FormData(event.currentTarget)
-    const result = await applyToBecomeSeller({ businessName: String(form.get("businessName")), businessDescription: String(form.get("businessDescription")), phone: String(form.get("phone") || "") })
+    const documentUrls = String(form.get("documentUrls") || "").split("\n").map((url) => url.trim()).filter(Boolean)
+    const result = await applyToBecomeSeller({ businessName: String(form.get("businessName")), businessDescription: String(form.get("businessDescription")), phone: String(form.get("phone") || ""), documentUrls })
     setMessage(result.message)
     setBusy(false)
     if (result.success) router.refresh()
   }
-  return <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-2xl border bg-card p-5"><label className="grid gap-1 text-sm font-medium">Business name<input name="businessName" minLength={2} required className="rounded-lg border bg-background px-3 py-2"/></label><label className="grid gap-1 text-sm font-medium">Phone (optional)<input name="phone" className="rounded-lg border bg-background px-3 py-2"/></label><label className="grid gap-1 text-sm font-medium">What will you sell?<textarea name="businessDescription" required maxLength={1000} rows={4} className="rounded-lg border bg-background px-3 py-2"/></label>{message && <p role="status" className="text-sm">{message}</p>}<button disabled={busy} className="w-fit rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">{busy ? "Submitting…" : "Submit application"}</button></form>
+  return <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-2xl border bg-card p-5"><label className="grid gap-1 text-sm font-medium">Business name<input name="businessName" minLength={2} required className="rounded-lg border bg-background px-3 py-2"/></label><label className="grid gap-1 text-sm font-medium">Phone (optional)<input name="phone" className="rounded-lg border bg-background px-3 py-2"/></label><label className="grid gap-1 text-sm font-medium">What will you sell?<textarea name="businessDescription" required maxLength={1000} rows={4} className="rounded-lg border bg-background px-3 py-2"/></label><label className="grid gap-1 text-sm font-medium">Test document links (optional, one URL per line, up to 5)<textarea name="documentUrls" rows={3} placeholder="https://example.com/business-document.pdf" className="rounded-lg border bg-background px-3 py-2"/><span className="text-xs font-normal text-muted-foreground">Use test documents only. These links may be publicly accessible.</span></label>{message && <p role="status" className="text-sm">{message}</p>}<button disabled={busy} className="w-fit rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">{busy ? "Submitting…" : "Submit application"}</button></form>
 }
 
 export function ListingForm({ categories, listing }: { categories: string[]; listing?: Partial<ListingInput> & { _id?: string } }) {
