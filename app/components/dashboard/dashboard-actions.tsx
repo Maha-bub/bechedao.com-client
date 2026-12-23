@@ -8,6 +8,23 @@ import type { ListingInput } from "@/lib/types"
 
 type Mutation = "delete-listing" | "approve-listing" | "reject-listing" | "mark-sold" | "feature-listing" | "unfeature-listing" | "ship-order" | "deliver-order" | "cancel-order" | "refund-order" | "approve-application" | "reject-application" | "ban-user" | "unban-user" | "promote-seller" | "delete-review" | "delete-category" | "remove-wishlist"
 
+export function ReasonAction({ kind, id }: { kind: "listing" | "application"; id: string }) {
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [reason, setReason] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState("")
+  async function reject() {
+    setBusy(true)
+    const result = kind === "listing" ? await setListingStatus(id, "rejected", reason.trim()) : await decideSellerApplication(id, "rejected", reason.trim())
+    setBusy(false)
+    setMessage(result.message)
+    toast.add({ type: result.success ? "success" : "error", title: result.success ? "Rejected" : "Action failed", description: result.message })
+    if (result.success) router.refresh()
+  }
+  return <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => setOpen((current) => !current)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">Reject</button>{open && <><input aria-label="Rejection reason" value={reason} onChange={(event) => setReason(event.target.value)} minLength={3} maxLength={500} required placeholder="Reason (3–500 characters)" className="w-52 rounded-lg border bg-background px-2 py-1.5 text-xs"/><button type="button" disabled={busy || reason.trim().length < 3} onClick={() => void reject()} className="rounded-lg bg-destructive px-3 py-1.5 text-xs font-semibold text-destructive-foreground disabled:opacity-50">{busy ? "Saving…" : "Confirm rejection"}</button></>}{message && <span className="text-xs text-muted-foreground">{message}</span>}</div>
+}
+
 export function MutationButton({ mutation, id, label }: { mutation: Mutation; id: string; label?: string }) {
   const router = useRouter()
   const [busy, setBusy] = useState(false)

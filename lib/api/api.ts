@@ -31,8 +31,9 @@ export async function getListing(id: string): Promise<ApiResult<Listing>> {
   return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}`, { auth: false })
 }
 
-export async function getCategories(): Promise<ApiResult<Category[]>> {
-  return apiFetch<Category[]>("/categories", { auth: false })
+export async function getCategories(filters: Record<string, string> = {}): Promise<ApiResult<Category[]>> {
+  const query = new URLSearchParams({ ...filters })
+  return apiFetch<Category[]>(`/categories${query.size ? `?${query}` : ""}`, { auth: false })
 }
 
 export async function createListing(input: ListingInput): Promise<ApiResult<Listing>> {
@@ -121,14 +122,13 @@ export async function deleteListing(id: string): Promise<ApiResult<unknown>> {
   return apiFetch(`/listings/${encodeURIComponent(id)}`, { method: "DELETE" })
 }
 
-export async function getAdminListings(status?: string): Promise<ApiResult<Listing[]>> {
-  const query = new URLSearchParams({ limit: "50" })
-  if (status) query.set("status", status)
+export async function getAdminListings(filters: Record<string, string> = {}): Promise<ApiResult<Listing[]>> {
+  const query = new URLSearchParams({ limit: "10", ...filters })
   return apiFetch<Listing[]>(`/listings/admin?${query}`)
 }
 
-export async function setListingStatus(id: string, status: "approved" | "rejected" | "sold"): Promise<ApiResult<Listing>> {
-  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/status`, { method: "PATCH", body: { status } })
+export async function setListingStatus(id: string, status: "approved" | "rejected" | "sold", reason?: string): Promise<ApiResult<Listing>> {
+  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/status`, { method: "PATCH", body: { status, ...(reason ? { reason } : {}) } })
 }
 
 export async function setListingFeatured(id: string, featured: boolean): Promise<ApiResult<Listing>> {
@@ -139,8 +139,8 @@ export async function getSellerSales(): Promise<ApiResult<Order[]>> {
   return apiFetch<Order[]>("/orders/sales?limit=50")
 }
 
-export async function getAdminOrders(): Promise<ApiResult<Order[]>> {
-  return apiFetch<Order[]>("/orders?limit=50")
+export async function getAdminOrders(filters: Record<string, string> = {}): Promise<ApiResult<Order[]>> {
+  return apiFetch<Order[]>(`/orders?${new URLSearchParams({ limit: "10", ...filters })}`)
 }
 
 export async function changeOrderStatus(id: string, action: "cancel" | "shipped" | "delivered" | "refund"): Promise<ApiResult<Order>> {
@@ -151,26 +151,25 @@ export async function getMyReviews(): Promise<ApiResult<Review[]>> {
   return apiFetch<Review[]>("/reviews/my?limit=50")
 }
 
-export async function getAdminReviews(): Promise<ApiResult<Review[]>> {
-  return apiFetch<Review[]>("/reviews?limit=50")
+export async function getAdminReviews(filters: Record<string, string> = {}): Promise<ApiResult<Review[]>> {
+  return apiFetch<Review[]>(`/reviews?${new URLSearchParams({ limit: "10", ...filters })}`)
 }
 
 export async function deleteReview(id: string): Promise<ApiResult<unknown>> {
   return apiFetch(`/reviews/${encodeURIComponent(id)}`, { method: "DELETE" })
 }
 
-export async function getSellerApplications(status?: string): Promise<ApiResult<SellerApplication[]>> {
-  const query = new URLSearchParams({ limit: "50" })
-  if (status) query.set("status", status)
+export async function getSellerApplications(filters: Record<string, string> = {}): Promise<ApiResult<SellerApplication[]>> {
+  const query = new URLSearchParams({ limit: "10", ...filters })
   return apiFetch<SellerApplication[]>(`/seller-applications?${query}`)
 }
 
-export async function decideSellerApplication(id: string, status: "approved" | "rejected"): Promise<ApiResult<SellerApplication>> {
-  return apiFetch<SellerApplication>(`/seller-applications/${encodeURIComponent(id)}`, { method: "PATCH", body: { status } })
+export async function decideSellerApplication(id: string, status: "approved" | "rejected", reason?: string): Promise<ApiResult<SellerApplication>> {
+  return apiFetch<SellerApplication>(`/seller-applications/${encodeURIComponent(id)}`, { method: "PATCH", body: { status, ...(reason ? { reason } : {}) } })
 }
 
-export async function getAdminUsers(): Promise<ApiResult<UserRecord[]>> {
-  return apiFetch<UserRecord[]>("/users?limit=50")
+export async function getAdminUsers(filters: Record<string, string> = {}): Promise<ApiResult<UserRecord[]>> {
+  return apiFetch<UserRecord[]>(`/users?${new URLSearchParams({ limit: "10", ...filters })}`)
 }
 
 export async function setUserBanned(id: string, banned: boolean): Promise<ApiResult<UserRecord>> {
@@ -193,6 +192,10 @@ export async function deleteCategory(id: string): Promise<ApiResult<unknown>> {
   return apiFetch(`/categories/${encodeURIComponent(id)}`, { method: "DELETE" })
 }
 
-export async function getAdminPayments(): Promise<ApiResult<Record<string, unknown>[]>> {
-  return apiFetch<Record<string, unknown>[]>("/payments?limit=50")
+export async function getAdminPayments(filters: Record<string, string> = {}): Promise<ApiResult<Record<string, unknown>[]>> {
+  return apiFetch<Record<string, unknown>[]>(`/payments?${new URLSearchParams({ limit: "10", ...filters })}`)
+}
+
+export async function getAdminUser(id: string): Promise<ApiResult<UserRecord>> {
+  return apiFetch<UserRecord>(`/users/${encodeURIComponent(id)}`)
 }
