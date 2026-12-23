@@ -81,7 +81,7 @@ export function SignInForm() {
         title: "Signed in",
         description: "Welcome back.",
       })
-      router.push("/")
+      router.push("/dashboard")
       router.refresh()
     } catch {
       toast.add({
@@ -99,7 +99,7 @@ export function SignInForm() {
     setSocialPending(true)
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: "/dashboard",
     })
 
     if (error) {

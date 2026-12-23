@@ -1,0 +1,43 @@
+
+> bechedao.com@0.0.1 dev
+> next dev
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.125:3000
+- Environments: .env
+✓ Ready in 3.3s
+✓ Running next.config.ts took 105ms
+
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:748:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:410:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:137:215)
+    at Header (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:271:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__1_krr3h_ycdy7._.js?13:91:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:748:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:426:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:137:215)
+    at Header (http://localhost:3000/_next/static/chunks/_0o5z6yo8kpybv._.js:271:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__1_krr3h_ycdy7._.js?13:91:272) 
+○ Compiling / ...
+ GET / 200 in 156ms (next.js: 2ms, application-code: 154ms)
+ GET / 200 in 1302ms (next.js: 508ms, application-code: 794ms)
+ GET /api/auth/get-session 200 in 1803ms (next.js: 1484ms, application-code: 319ms)
+ GET /api/auth/jwks 200 in 103ms (next.js: 18ms, application-code: 85ms)
+ GET / 200 in 84ms (next.js: 3ms, application-code: 80ms)
+ GET /api/auth/get-session 200 in 267ms (next.js: 8ms, application-code: 258ms)
+ GET /dashboard 200 in 1221ms (next.js: 204ms, application-code: 1017ms)
+ GET /dashboard/seller 200 in 264ms (next.js: 13ms, application-code: 251ms)
+ GET /dashboard/seller 200 in 243ms (next.js: 2ms, application-code: 241ms)
+ GET /dashboard/orders 200 in 1572ms (next.js: 1257ms, application-code: 315ms)
+ GET /dashboard/seller 200 in 245ms (next.js: 1.9ms, application-code: 244ms)
+ GET /dashboard/profile 200 in 269ms (next.js: 13ms, application-code: 256ms)
+ GET /dashboard/listings 200 in 234ms (next.js: 12ms, application-code: 222ms)
+ GET /shop 404 in 645ms (next.js: 600ms, application-code: 45ms)
+ GET /shop 404 in 68ms (next.js: 11ms, application-code: 57ms)
+ GET /api/auth/get-session 200 in 182ms (next.js: 14ms, application-code: 168ms)
+ GET / 200 in 39ms (next.js: 1.9ms, application-code: 38ms)
+ GET / 200 in 102ms (next.js: 1.8ms, application-code: 100ms)
+ GET /api/auth/get-session 200 in 230ms (next.js: 24ms, application-code: 206ms)

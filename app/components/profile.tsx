@@ -31,7 +31,7 @@ function initials(name: string | null | undefined) {
 function roleLabel(role: string | null | undefined) {
   if (role === "seller") return "Seller"
   if (role === "admin") return "Admin"
-  return "Buyer"
+  return "User"
 }
 
 /**
@@ -80,7 +80,7 @@ export function Profile({ className }: { className?: string }) {
             title: "Signed out",
             description: "Come back soon.",
           })
-          router.push("/")
+          router.push("/sign-in")
           router.refresh()
         },
       },
