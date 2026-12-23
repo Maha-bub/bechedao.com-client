@@ -1,26 +1,21 @@
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-
-import { RoleDashboard } from "@/app/components/dashboard/role-dashboard"
+import { AdminOverview } from "@/app/components/dashboard/admin-overview"
+import { AdminOverviewError } from "@/app/components/dashboard/admin-overview-error"
 import { auth } from "@/lib/auth"
 import { normalizeRole } from "@/lib/dashboard"
-import { getDashboardStats } from "@/lib/api/api"
+import { getAdminDashboardStats } from "@/lib/api/api"
 
-// Admin dashboard — only admins land here; other roles go to their own.
 export default async function AdminDashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) redirect("/sign-in")
-
   const role = normalizeRole(session.user.role)
   if (role !== "admin") redirect(`/dashboard/${role}`)
 
-  const stats = await getDashboardStats("admin")
-  return (
-    <RoleDashboard
-      role="admin"
-      name={session.user.name ?? ""}
-      email={session.user.email}
-      stats={stats.data ?? undefined}
-    />
-  )
+  const result = await getAdminDashboardStats()
+  if (!result.success || !result.data) {
+    return <AdminOverviewError message={result.message || "Could not load admin statistics."}/>
+  }
+
+  return <AdminOverview name={session.user.name ?? ""} email={session.user.email} stats={result.data}/>
 }

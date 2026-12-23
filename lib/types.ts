@@ -38,6 +38,41 @@ export type Order = {
 }
 
 export type DashboardStats = Record<string, unknown>
+export type TrendPoint = { month: string; count: number }
+export type RevenuePoint = { month: string; revenue: number; orders: number }
+export type AdminDashboardStats = {
+  totalUsers: number
+  totalSellers: number
+  sellers: Record<string, number>
+  listingsByStatus: Record<string, number>
+  totalListings: number
+  totalPendingListings: number
+  totalOrders: number
+  revenue: number
+  pendingApplications: number
+  monthlyOrders: TrendPoint[]
+  monthlyListings: TrendPoint[]
+  monthlyApprovals: TrendPoint[]
+  monthlyRevenue: RevenuePoint[]
+  popularCategories: { category: string; orders: number }[]
+  recentOrders: {
+    _id: string
+    title: string
+    price: number
+    status: string
+    paymentStatus: string
+    createdAt: string
+    buyer?: { name?: string; email?: string } | null
+  }[]
+  recentApplications: {
+    _id: string
+    businessName: string
+    status: string
+    createdAt: string
+    rejectionReason?: string
+    applicant?: { name?: string; email?: string } | null
+  }[]
+}
 export type UserRecord = {
   _id: string
   name?: string

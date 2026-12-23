@@ -1,7 +1,7 @@
 "use server"
 
 import { apiFetch } from "@/lib/api/core"
-import type { ApiResult, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
+import type { AdminDashboardStats, ApiResult, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
 
 export async function getMyProfile(): Promise<ApiResult<UserRecord>> {
   return apiFetch<UserRecord>("/users/me")
@@ -103,6 +103,10 @@ export async function createReview(input: {
 
 export async function getDashboardStats(role: "user" | "seller" | "admin") {
   return apiFetch<DashboardStats>(`/stats/${role}`)
+}
+
+export async function getAdminDashboardStats(): Promise<ApiResult<AdminDashboardStats>> {
+  return apiFetch<AdminDashboardStats>("/stats/admin")
 }
 
 export async function getMyListings(): Promise<ApiResult<Listing[]>> {
