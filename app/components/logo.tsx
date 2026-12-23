@@ -14,7 +14,7 @@ export function Logo({ className }: { className?: string }) {
         strokeWidth={2.25}
       />
       <span className="text-2xl leading-none font-extrabold tracking-tight text-orange-500">
-        BecheDao
+        Bechedaw.com
       </span>
     </span>
   )

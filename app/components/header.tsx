@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as React from "react"
-import { ChevronDown, Heart, Search, ShoppingBag } from "lucide-react"
+import { Menu, Search } from "lucide-react"
 
 import { Logo } from "@/app/components/logo"
 import { Profile } from "@/app/components/profile"
@@ -12,33 +12,18 @@ import { cn } from "cn"
 type NavItem = {
   href: string
   label: string
-  menu?: boolean
-  badge?: string
 }
 
 const NAV: NavItem[] = [
-  { href: "/", label: "Home", menu: true },
-  { href: "/shop", label: "Shop", menu: true },
-  { href: "/collection", label: "Collection", menu: true },
-  { href: "/blogs", label: "Blogs" },
-  { href: "/pages", label: "Pages", menu: true },
-  { href: "/deals", label: "Hot deals", badge: "HOT" },
-  { href: "/dashboard", label: "Dashboard" },
+  { href: "/", label: "Home" },
+  { href: "/browse", label: "Browse Listings" },
+  { href: "/categories", label: "Categories" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
 ]
 
 const iconButtonClass =
   "relative flex size-9 items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-
-function CountBadge({ count }: { count: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-orange-500 text-[10px] leading-none font-semibold text-white"
-    >
-      {count}
-    </span>
-  )
-}
 
 function NavLinks({ pathname }: { pathname: string }) {
   return (
@@ -59,14 +44,6 @@ function NavLinks({ pathname }: { pathname: string }) {
             >
               {item.label}
 
-              {item.badge ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2 -right-6 rounded bg-red-500 px-1 py-px text-[10px] leading-none font-bold text-white"
-                >
-                  {item.badge}
-                </span>
-              ) : null}
             </Link>
           </li>
         )
@@ -78,29 +55,15 @@ function NavLinks({ pathname }: { pathname: string }) {
 function Actions() {
   return (
     <div className="flex items-center gap-1">
-      <button type="button" aria-label="Search" className={iconButtonClass}>
+      <Link href="/browse" aria-label="Search listings" className={iconButtonClass}>
         <Search className="size-5" strokeWidth={1.75} />
-      </button>
+      </Link>
 
       <Profile className="mx-0.5" />
 
-      <button
-        type="button"
-        aria-label="Wishlist, 0 items"
-        className={iconButtonClass}
-      >
-        <Heart className="size-5" strokeWidth={1.75} />
-        <CountBadge count={0} />
-      </button>
-
-      <button
-        type="button"
-        aria-label="Cart, 0 items"
-        className={iconButtonClass}
-      >
-        <ShoppingBag className="size-5" strokeWidth={1.75} />
-        <CountBadge count={0} />
-      </button>
+      <Link href="/dashboard" aria-label="Open dashboard" className={iconButtonClass}>
+        <Menu className="size-5" strokeWidth={1.75} />
+      </Link>
     </div>
   )
 }
@@ -108,6 +71,7 @@ function Actions() {
 export function Header() {
   const pathname = usePathname()
   const headerRef = React.useRef<HTMLElement>(null)
+  const [menuOpen, setMenuOpen] = React.useState(false)
 
   // Publish the live header height so fixed/sticky UI below it (the
   // dashboard sidebar and top bar) can align itself to the header.
@@ -143,12 +107,24 @@ export function Header() {
           <Logo />
         </Link>
 
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="order-2 inline-flex size-9 items-center justify-center rounded-lg hover:bg-muted lg:hidden"
+        >
+          <Menu className="size-5" />
+        </button>
         <nav
           aria-label="Primary"
-          className="order-3 -mx-4 w-full overflow-x-auto px-4 pb-1 lg:order-2 lg:mx-0 lg:w-auto lg:flex-1 lg:overflow-visible lg:px-0 lg:pb-0"
+          className={`${menuOpen ? "block" : "hidden"} order-4 w-full border-t pt-3 lg:order-2 lg:block lg:w-auto lg:flex-1 lg:border-0 lg:pt-0`}
+          onClick={() => setMenuOpen(false)}
         >
-          <div className="flex justify-center">
-            <NavLinks pathname={pathname} />
+          <div className="flex justify-center overflow-x-auto">
+            <div className="flex flex-col items-center gap-1 lg:flex-row lg:gap-5">
+              <NavLinks pathname={pathname} />
+            </div>
           </div>
         </nav>
 

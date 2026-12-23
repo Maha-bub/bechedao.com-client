@@ -143,6 +143,20 @@ export function Profile({ className }: { className?: string }) {
           Profile
         </DropdownMenuItem>
 
+        <DropdownMenuItem render={<Link href="/dashboard" />} className="gap-2">
+          Dashboard
+        </DropdownMenuItem>
+        {user.role === "seller" && (
+          <DropdownMenuItem render={<Link href="/dashboard/seller/listings" />} className="gap-2">
+            My listings
+          </DropdownMenuItem>
+        )}
+        {user.role === "user" && (
+          <DropdownMenuItem render={<Link href="/dashboard/user/orders" />} className="gap-2">
+            My orders
+          </DropdownMenuItem>
+        )}
+
         <DropdownMenuItem
           variant="destructive"
           onClick={onSignOut}

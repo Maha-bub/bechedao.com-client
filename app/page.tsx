@@ -1,10 +1,8 @@
 
-import { HeroBanner } from "@/app/components/hero-banner"
+import { PublicHome } from "@/app/components/public-home"
 
 export default function Page() {
   return (
-    <main>
-      <HeroBanner />
-    </main>
+    <PublicHome />
   )
 }

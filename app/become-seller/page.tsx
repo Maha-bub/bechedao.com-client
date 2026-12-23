@@ -1,0 +1,5 @@
+import Link from "next/link"
+
+export default function BecomeSellerPage() {
+  return <main className="mx-auto min-h-[60vh] max-w-4xl px-4 py-16 sm:px-6"><p className="text-sm font-semibold text-orange-600">Pass it along</p><h1 className="mt-2 text-5xl font-bold">Make room. Find a new home for your things.</h1><p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Create a seller account, share a few details about your shop, and submit listings for review. Once approved, you can manage items and orders from your dashboard.</p><ol className="mt-9 grid gap-4 sm:grid-cols-3">{["Create a seller account", "Complete your seller details", "List items after approval"].map((step, index) => <li key={step} className="rounded-2xl border p-5"><span className="text-sm font-bold text-green-700">STEP 0{index + 1}</span><p className="mt-3 font-medium">{step}</p></li>)}</ol><Link href="/sign-up?role=seller" className="mt-8 inline-block rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground">Create seller account</Link></main>
+}
