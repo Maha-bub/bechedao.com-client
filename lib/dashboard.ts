@@ -8,6 +8,7 @@ import {
   Settings,
   ShoppingBag,
   Tag,
+  User,
   Users,
   Wallet,
   type LucideIcon,
@@ -46,6 +47,13 @@ export const OVERVIEW_SECTION: DashboardSection = {
   description: "Your dashboard at a glance.",
 }
 
+const PROFILE_SECTION: DashboardSection = {
+  slug: "profile",
+  label: "Profile",
+  icon: User,
+  description: "Your account details — view, edit or delete your account.",
+}
+
 const SETTINGS_SECTION: DashboardSection = {
   slug: "settings",
   label: "Settings",
@@ -74,6 +82,7 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       icon: MessagesSquare,
       description: "Chats with sellers about your orders.",
     },
+    PROFILE_SECTION,
     SETTINGS_SECTION,
   ],
   seller: [
@@ -101,6 +110,7 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       icon: MessagesSquare,
       description: "Chats with your buyers.",
     },
+    PROFILE_SECTION,
     SETTINGS_SECTION,
   ],
   admin: [
@@ -128,6 +138,7 @@ export const DASHBOARD_SECTIONS: Record<Role, DashboardSection[]> = {
       icon: BarChart3,
       description: "Revenue and platform activity.",
     },
+    PROFILE_SECTION,
     SETTINGS_SECTION,
   ],
 }

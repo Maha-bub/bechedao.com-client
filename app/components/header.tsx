@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import * as React from "react"
 import { ChevronDown, Heart, Search, ShoppingBag } from "lucide-react"
 
 import { Logo } from "@/app/components/logo"
@@ -113,13 +114,32 @@ function Actions() {
 
 export function Header() {
   const pathname = usePathname()
+  const headerRef = React.useRef<HTMLElement>(null)
 
-  // Dashboard routes render their own app shell (sidebar + top bar),
-  // so the site header would only overlap the fixed sidebar.
-  if (pathname.startsWith("/dashboard")) return null
+  // Publish the live header height so fixed/sticky UI below it (the
+  // dashboard sidebar and top bar) can align itself to the header.
+  React.useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+
+    const update = () => {
+      document.documentElement.style.setProperty(
+        "--site-header-h",
+        `${el.offsetHeight}px`
+      )
+    }
+    update()
+
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b bg-background"
+    >
       {/* 1: logo/name — 2: navigation — 3: actions */}
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link

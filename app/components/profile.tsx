@@ -17,7 +17,7 @@ import {
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "cn"
-import { LogOut } from "lucide-react"
+import { LogOut, User as UserIcon } from "lucide-react"
 
 function initials(name: string | null | undefined) {
   return (name ?? "")
@@ -134,6 +134,14 @@ export function Profile({ className }: { className?: string }) {
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
+
+        <DropdownMenuItem
+          render={<Link href="/dashboard/profile" />}
+          className="gap-2"
+        >
+          <UserIcon aria-hidden="true" className="size-4" />
+          Profile
+        </DropdownMenuItem>
 
         <DropdownMenuItem
           variant="destructive"

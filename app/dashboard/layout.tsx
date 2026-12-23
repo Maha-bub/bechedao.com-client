@@ -30,7 +30,7 @@ export default async function DashboardLayout({
       />
 
       <SidebarInset>
-        <div className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background px-4">
+        <div className="sticky top-[var(--site-header-h,3.75rem)] z-10 flex h-14 items-center gap-3 border-b bg-background px-4">
           <SidebarTrigger />
           <span className="text-sm font-semibold">Dashboard</span>
           <Badge

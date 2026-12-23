@@ -60,7 +60,10 @@ export function AppSidebar({
   ]
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar
+      collapsible="icon"
+      className="top-[var(--site-header-h,3.75rem)]"
+    >
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
