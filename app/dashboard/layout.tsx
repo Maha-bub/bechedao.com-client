@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { AppSidebar } from "@/app/components/dashboard/app-sidebar"
+import { NotificationBell } from "@/app/components/dashboard/notification-bell"
 import { Profile } from "@/app/components/profile"
 import { Badge } from "@/components/ui/badge"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
@@ -27,7 +28,12 @@ export default async function DashboardLayout({
           {!sellerPending && <SidebarTrigger />}
           <span className="text-sm font-semibold">Dashboard</span>
           <Badge className="bg-orange-500/10 text-orange-600 dark:text-orange-400">{ROLE_LABEL[role]}</Badge>
-          {!sellerPending && <div className="ml-auto"><Profile /></div>}
+          {!sellerPending && (
+            <div className="ml-auto flex items-center gap-2">
+              <NotificationBell />
+              <Profile />
+            </div>
+          )}
           {sellerPending && <Link className="ml-auto text-sm underline" href="/">Back to store</Link>}
         </div>
 

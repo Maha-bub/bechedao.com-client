@@ -111,6 +111,15 @@ export type SellerApplication = {
   [key: string]: unknown
 }
 
+export type AppNotification = {
+  _id: string
+  type: string
+  title: string
+  message: string
+  read: boolean
+  createdAt: string
+}
+
 export type ListingInput = Pick<
   Listing,
   "title" | "description" | "price" | "condition" | "location" | "category" | "images"

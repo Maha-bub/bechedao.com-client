@@ -1,7 +1,7 @@
 "use server"
 
 import { apiFetch } from "@/lib/api/core"
-import type { AdminDashboardStats, ApiResult, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
+import type { AdminDashboardStats, ApiResult, AppNotification, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
 
 export async function getMyProfile(): Promise<ApiResult<UserRecord>> {
   return apiFetch<UserRecord>("/users/me")
@@ -11,8 +11,8 @@ export async function updateMyProfile(input: { phone?: string; address?: string;
   return apiFetch<UserRecord>("/users/me", { method: "PATCH", body: input })
 }
 
-export async function getNotifications(): Promise<ApiResult<Record<string, unknown>[]>> {
-  return apiFetch<Record<string, unknown>[]>("/notifications")
+export async function getNotifications(limit = "20"): Promise<ApiResult<AppNotification[]>> {
+  return apiFetch<AppNotification[]>(`/notifications?limit=${limit}`)
 }
 
 export async function markNotificationRead(id: string): Promise<ApiResult<unknown>> {
