@@ -1,8 +1,10 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getOrder } from "@/lib/api/api"
+import { requireRole } from "@/lib/require-role"
 
 export default async function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireRole("admin")
   const { id } = await params
   const result = await getOrder(id)
   if (!result.success || !result.data) notFound()

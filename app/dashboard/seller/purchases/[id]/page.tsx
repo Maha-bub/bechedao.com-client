@@ -1,14 +1,11 @@
-import { headers } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 import Link from "next/link"
 import { getOrder } from "@/lib/api/api"
-import { auth } from "@/lib/auth"
+import { requireRole } from "@/lib/require-role"
 import { MutationButton, PrintReceiptButton } from "@/app/components/dashboard/dashboard-actions"
 
 export default async function SellerPurchasePage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  if (session.user.role !== "seller") redirect(`/dashboard/${session.user.role}`)
+  const { session } = await requireRole("seller")
   if (session.user.sellerStatus !== "approved") redirect("/dashboard/seller")
   const { id } = await params
   const result = await getOrder(id)

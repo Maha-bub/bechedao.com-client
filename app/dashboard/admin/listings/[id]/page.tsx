@@ -1,17 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
-import { headers } from "next/headers"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { MutationButton, ReasonAction } from "@/app/components/dashboard/dashboard-actions"
 import { getListing } from "@/lib/api/api"
-import { auth } from "@/lib/auth"
-import { normalizeRole } from "@/lib/dashboard"
+import { requireRole } from "@/lib/require-role"
 
 export default async function AdminListingDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  const role = normalizeRole(session.user.role)
-  if (role !== "admin") redirect(`/dashboard/${role}`)
+  await requireRole("admin")
   const { id } = await params
   const result = await getListing(id, true)
   if (!result.success || !result.data) notFound()

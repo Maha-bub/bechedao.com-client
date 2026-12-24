@@ -1,15 +1,11 @@
 import Link from "next/link"
-import { headers } from "next/headers"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { getOrder } from "@/lib/api/api"
-import { auth } from "@/lib/auth"
-import { normalizeRole } from "@/lib/dashboard"
+import { requireRole } from "@/lib/require-role"
 import { MutationButton, PrintReceiptButton, ReviewForm } from "@/app/components/dashboard/dashboard-actions"
 
 export default async function UserOrderPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  if (normalizeRole(session.user.role) !== "user") redirect(`/dashboard/${normalizeRole(session.user.role)}`)
+  await requireRole("user")
   const { id } = await params
   const result = await getOrder(id)
   if (!result.success || !result.data) notFound()

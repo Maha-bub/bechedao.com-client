@@ -1,8 +1,7 @@
 import Link from "next/link"
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-import { auth } from "@/lib/auth"
-import { DASHBOARD_SECTIONS, normalizeRole, type Role } from "@/lib/dashboard"
+import { DASHBOARD_SECTIONS, type Role } from "@/lib/dashboard"
+import { requireRole } from "@/lib/require-role"
 import { getAdminListings, getAdminOrders, getAdminPayments, getAdminReviews, getAdminUsers, getCategories, getMySellerApplication, getMyListings, getMyOrders, getMyReviews, getMyWishlist, getSellerApplications, getSellerSales } from "@/lib/api/api"
 import { SellerApplicationForm } from "@/app/components/dashboard/dashboard-actions"
 import { RecordsPanel } from "@/app/components/dashboard/records-panel"
@@ -13,10 +12,7 @@ const value = (params: SearchParams, key: string) => typeof params[key] === "str
 
 export async function DashboardSectionView({ slug, expectedRole, searchParams = {} }: { slug: string; expectedRole?: Role; searchParams?: SearchParams | Promise<SearchParams> }) {
   searchParams = await searchParams
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  const role = normalizeRole(session.user.role)
-  if (expectedRole && role !== expectedRole) redirect(`/dashboard/${role}`)
+  const { session, role } = expectedRole ? await requireRole(expectedRole) : await requireRole()
   const section = DASHBOARD_SECTIONS[role].find((item) => item.slug === slug)
   if (!section) redirect(`/dashboard/${role}`)
   if (role === "seller" && session.user.sellerStatus !== "approved") redirect("/dashboard/seller")

@@ -1,16 +1,10 @@
-import { headers } from "next/headers"
-import { redirect } from "next/navigation"
 import { AdminOverview } from "@/app/components/dashboard/admin-overview"
 import { AdminOverviewError } from "@/app/components/dashboard/admin-overview-error"
-import { auth } from "@/lib/auth"
-import { normalizeRole } from "@/lib/dashboard"
 import { getAdminDashboardStats, getAdminListings, getAdminUsers, getSellerApplications } from "@/lib/api/api"
+import { requireRole } from "@/lib/require-role"
 
 export default async function AdminDashboardPage() {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  const role = normalizeRole(session.user.role)
-  if (role !== "admin") redirect(`/dashboard/${role}`)
+  const { session } = await requireRole("admin")
 
   const [statsResult, usersResult, applicationsResult, listingsResult, pendingListingsResult] = await Promise.all([
     getAdminDashboardStats(),

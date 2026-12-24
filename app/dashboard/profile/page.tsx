@@ -1,10 +1,9 @@
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { ProfilePanel } from "@/app/components/dashboard/profile-panel"
-import { auth } from "@/lib/auth"
-import { normalizeRole, ROLE_LABEL } from "@/lib/dashboard"
+import { ROLE_LABEL } from "@/lib/dashboard"
 import { getMyProfile } from "@/lib/api/api"
+import { requireRole } from "@/lib/require-role"
 
 const dateFmt = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -13,10 +12,7 @@ const dateFmt = new Intl.DateTimeFormat("en-US", {
 })
 
 export default async function ProfilePage() {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-
-  const role = normalizeRole(session.user.role)
+  const { session, role } = await requireRole()
   if (role === "seller" && session.user.sellerStatus !== "approved") redirect("/dashboard/seller")
   const profile = await getMyProfile()
 

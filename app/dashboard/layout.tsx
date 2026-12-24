@@ -1,13 +1,11 @@
-import { headers } from "next/headers"
 import Link from "next/link"
-import { redirect } from "next/navigation"
 
 import { AppSidebar } from "@/app/components/dashboard/app-sidebar"
 import { Profile } from "@/app/components/profile"
 import { Badge } from "@/components/ui/badge"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { auth } from "@/lib/auth"
-import { normalizeRole, ROLE_LABEL } from "@/lib/dashboard"
+import { ROLE_LABEL } from "@/lib/dashboard"
+import { requireRole } from "@/lib/require-role"
 
 /**
  * Dashboard shell: server-checked session, then a role-based sidebar
@@ -17,10 +15,7 @@ import { normalizeRole, ROLE_LABEL } from "@/lib/dashboard"
 export default async function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-
-  const role = normalizeRole(session.user.role)
+  const { session, role } = await requireRole()
   const sellerPending = role === "seller" && session.user.sellerStatus !== "approved"
 
   return (

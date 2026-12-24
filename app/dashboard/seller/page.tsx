@@ -1,18 +1,12 @@
-import { headers } from "next/headers"
-import { redirect } from "next/navigation"
 import { SellerApplicationForm } from "@/app/components/dashboard/dashboard-actions"
 import { PremiumPanel } from "@/app/components/dashboard/premium-panel"
 import { RoleDashboard } from "@/app/components/dashboard/role-dashboard"
-import { auth } from "@/lib/auth"
 import { getDashboardStats, getMyProfile, getMySellerApplication } from "@/lib/api/api"
-import { normalizeRole } from "@/lib/dashboard"
+import { requireRole } from "@/lib/require-role"
 import type { SellerApplication } from "@/lib/types"
 
 export default async function SellerDashboardPage({ searchParams }: { searchParams: Promise<{ premium?: string }> }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  const role = normalizeRole(session.user.role)
-  if (role !== "seller") redirect(`/dashboard/${role}`)
+  const { session } = await requireRole("seller")
 
   if (session.user.sellerStatus !== "approved") {
     const applicationResult = await getMySellerApplication()

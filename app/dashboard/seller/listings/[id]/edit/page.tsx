@@ -1,14 +1,11 @@
-import { headers } from "next/headers"
 import { redirect, notFound } from "next/navigation"
 import { ListingForm } from "@/app/components/dashboard/dashboard-actions"
 import { getCategories, getListing, getMyProfile } from "@/lib/api/api"
 import { PremiumPanel } from "@/app/components/dashboard/premium-panel"
-import { auth } from "@/lib/auth"
+import { requireRole } from "@/lib/require-role"
 
 export default async function EditListingPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
-  if (session.user.role !== "seller") redirect(`/dashboard/${session.user.role === "admin" ? "admin" : "user"}`)
+  const { session } = await requireRole("seller")
   if (session.user.sellerStatus !== "approved") redirect("/dashboard/seller")
   const profile = await getMyProfile()
   if (!profile.success) return <PremiumPanel active={false} available={false}/>
