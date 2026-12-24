@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { startSellerPremiumCheckout } from "@/lib/api/api"
+import { toast } from "@/components/ui/toast"
 
 export function PremiumPanel({ active, success = false, available = true }: { active: boolean; success?: boolean; available?: boolean }) {
   const [busy, setBusy] = useState(false)
@@ -11,7 +12,9 @@ export function PremiumPanel({ active, success = false, available = true }: { ac
     setError("")
     const result = await startSellerPremiumCheckout()
     if (!result.success || !result.data?.url) {
-      setError(result.message || "Could not start premium checkout.")
+      const message = result.message || "Could not start premium checkout."
+      setError(message)
+      toast.add({ type: "error", title: "Premium checkout failed", description: message })
       setBusy(false)
       return
     }

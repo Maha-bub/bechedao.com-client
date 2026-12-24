@@ -71,6 +71,11 @@ export function SellerApplicationForm() {
     const documentUrls = String(form.get("documentUrls") || "").split("\n").map((url) => url.trim()).filter(Boolean)
     const result = await applyToBecomeSeller({ businessName: String(form.get("businessName")), businessDescription: String(form.get("businessDescription")), phone: String(form.get("phone") || ""), documentUrls })
     setMessage(result.message)
+    toast.add({
+      type: result.success ? "success" : "error",
+      title: result.success ? "Application submitted" : "Could not submit the application",
+      description: result.message,
+    })
     setBusy(false)
     if (result.success) router.refresh()
   }
@@ -107,6 +112,15 @@ export function ListingForm({ categories, listing }: { categories: string[]; lis
     const input: ListingInput = { title: String(form.get("title")), description: String(form.get("description")), price: Number(form.get("price")), condition: String(form.get("condition")), location: String(form.get("location")), category: String(form.get("category")), images: [...uploadedImages, ...manualImages].slice(0, 10) }
     const result = listing?._id ? await updateListing(listing._id, input) : await createListing(input)
     setMessage(result.message)
+    toast.add({
+      type: result.success ? "success" : "error",
+      title: result.success
+        ? listing?._id
+          ? "Listing updated"
+          : "Listing submitted for review"
+        : "Could not save the listing",
+      description: result.message,
+    })
     setBusy(false)
     if (result.success) router.push("/dashboard/seller/listings")
   }
@@ -121,6 +135,11 @@ export function ReviewForm({ orderId }: { orderId: string }) {
     const form = new FormData(event.currentTarget)
     const result = await createReview({ orderId, rating: Number(form.get("rating")), comment: String(form.get("comment") ?? "") })
     setMessage(result.message)
+    toast.add({
+      type: result.success ? "success" : "error",
+      title: result.success ? "Review posted" : "Could not post the review",
+      description: result.message,
+    })
     if (result.success) router.refresh()
   }
   return <form onSubmit={submit} className="grid gap-3 rounded-xl border p-4"><h3 className="font-semibold">Write a review</h3><label className="grid gap-1 text-sm">Rating<select name="rating" className="rounded-lg border bg-background px-3 py-2">{[5, 4, 3, 2, 1].map((rating) => <option key={rating} value={rating}>{rating} stars</option>)}</select></label><textarea name="comment" maxLength={2000} placeholder="How was your experience?" className="rounded-lg border bg-background px-3 py-2"/>{message && <p className="text-sm">{message}</p>}<button className="w-fit rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Submit review</button></form>

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { startCheckout } from "@/lib/api/api"
+import { toast } from "@/components/ui/toast"
 
 export function CheckoutForm({ listingId }: { listingId: string }) {
   const [message, setMessage] = useState("")
@@ -12,7 +13,9 @@ export function CheckoutForm({ listingId }: { listingId: string }) {
     const result = await startCheckout({ listingId, shippingAddress: String(formData.get("address") ?? "") })
     if (result.success && result.data?.url) window.location.assign(result.data.url)
     else {
-      setMessage(result.message || "Could not start checkout.")
+      const message = result.message || "Could not start checkout."
+      setMessage(message)
+      toast.add({ type: "error", title: "Checkout failed", description: message })
       setBusy(false)
     }
   }
