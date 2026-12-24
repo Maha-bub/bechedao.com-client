@@ -120,6 +120,25 @@ export type AppNotification = {
   createdAt: string
 }
 
+export type ChatMessage = { role: "user" | "assistant"; content: string }
+
+// The only listing fields the assistant returns (section 3). Cards are
+// built from these, never from text the model writes.
+export type AssistantListing = {
+  id: string
+  title: string
+  price: number
+  condition: string
+  location: string
+  category: string
+  description: string
+}
+
+export type AssistantReply = {
+  reply: string
+  listings: AssistantListing[]
+}
+
 export type ListingInput = Pick<
   Listing,
   "title" | "description" | "price" | "condition" | "location" | "category" | "images"

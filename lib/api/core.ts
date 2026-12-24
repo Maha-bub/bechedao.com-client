@@ -8,6 +8,8 @@ type ApiOptions = {
   method?: "GET" | "POST" | "PATCH" | "DELETE"
   body?: unknown
   auth?: boolean
+  /** Forward the browser's IP to the API (assistant rate limiting). */
+  forwardVisitorIp?: boolean
 }
 
 export async function apiFetch<T>(
@@ -24,6 +26,15 @@ export async function apiFetch<T>(
     if (options.auth !== false) {
       const token = await auth.api.getToken({ headers: await headers() })
       if (token?.token) requestHeaders.set("Authorization", `Bearer ${token.token}`)
+    }
+    if (options.forwardVisitorIp) {
+      // Every server-side call shares one socket address, so the chat
+      // rate limit keys on the visitor's IP instead (section 3).
+      const incoming = await headers()
+      const visitor =
+        incoming.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        incoming.get("x-real-ip")
+      if (visitor) requestHeaders.set("x-forwarded-for", visitor)
     }
 
     const response = await fetch(`${baseUrl}${path}`, {

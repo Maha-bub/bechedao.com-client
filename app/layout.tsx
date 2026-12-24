@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toast"
+import { AssistantWidget } from "@/app/components/assistant-widget"
 import { Header } from "@/app/components/header"
 import { SiteFooter } from "@/app/components/site-footer"
 import { cn } from "@/lib/utils";
@@ -35,6 +36,7 @@ export default function RootLayout({
           <Header />
           {children}
           <SiteFooter />
+          <AssistantWidget />
           <Toaster />
         </ThemeProvider>
       </body>

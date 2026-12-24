@@ -1,7 +1,7 @@
 "use server"
 
 import { apiFetch } from "@/lib/api/core"
-import type { AdminDashboardStats, ApiResult, AppNotification, Category, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
+import type { AdminDashboardStats, ApiResult, AppNotification, AssistantReply, Category, ChatMessage, DashboardStats, Listing, ListingInput, Order, Review, SellerApplication, UserRecord } from "@/lib/types"
 
 export async function getMyProfile(): Promise<ApiResult<UserRecord>> {
   return apiFetch<UserRecord>("/users/me")
@@ -203,4 +203,16 @@ export async function getAdminPayments(filters: Record<string, string> = {}): Pr
 
 export async function getAdminUser(id: string): Promise<ApiResult<UserRecord>> {
   return apiFetch<UserRecord>(`/users/${encodeURIComponent(id)}`)
+}
+
+export async function askAssistant(input: {
+  message: string
+  history?: ChatMessage[]
+}): Promise<ApiResult<AssistantReply>> {
+  return apiFetch<AssistantReply>("/assistant/chat", {
+    method: "POST",
+    body: { message: input.message, history: input.history ?? [] },
+    auth: false,
+    forwardVisitorIp: true,
+  })
 }
