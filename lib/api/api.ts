@@ -27,8 +27,8 @@ export async function getFeaturedListings(): Promise<ApiResult<Listing[]>> {
   return apiFetch<Listing[]>("/listings/featured", { auth: false })
 }
 
-export async function getListing(id: string): Promise<ApiResult<Listing>> {
-  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}`, { auth: false })
+export async function getListing(id: string, authenticated = false): Promise<ApiResult<Listing>> {
+  return apiFetch<Listing>(`/listings/${encodeURIComponent(id)}`, { auth: authenticated })
 }
 
 export async function getCategories(filters: Record<string, string> = {}): Promise<ApiResult<Category[]>> {
@@ -60,6 +60,10 @@ export async function startCheckout(input: {
   shippingAddress: string
 }): Promise<ApiResult<{ url: string; sessionId: string }>> {
   return apiFetch("/payments/checkout", { method: "POST", body: input })
+}
+
+export async function startSellerPremiumCheckout(): Promise<ApiResult<{ url: string; sessionId: string; amount: number }>> {
+  return apiFetch("/payments/premium/checkout", { method: "POST", body: {} })
 }
 
 export async function getMyWishlist(): Promise<ApiResult<Listing[]>> {

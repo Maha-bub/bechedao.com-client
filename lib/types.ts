@@ -15,9 +15,15 @@ export type Listing = {
   category: string
   images: string[]
   sellerId: string
+  seller?: { name?: string; businessName?: string; sellerStatus?: string } | null
   status: string
   featured?: boolean
   views?: number
+  createdAt?: string
+  updatedAt?: string
+  moderatedAt?: string
+  moderatedBy?: string
+  rejectionReason?: string
 }
 
 export type Category = {
@@ -81,6 +87,7 @@ export type UserRecord = {
   email?: string
   role?: string
   sellerStatus?: string
+  premiumStatus?: string
   isBanned?: boolean
   [key: string]: unknown
 }

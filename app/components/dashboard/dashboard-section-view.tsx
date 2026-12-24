@@ -38,7 +38,8 @@ export async function DashboardSectionView({ slug, expectedRole, searchParams = 
   else if (role === "user" && slug === "become-seller") {
     const result = await getMySellerApplication()
     const application = result.data as SellerApplication | null
-    if (application?.status === "pending") applicationMessage = "Your application is pending review. We’ll notify you when there is an update."
+    if (application?.status === "pending" && application.businessName) applicationMessage = "Your application is pending review. We’ll notify you when there is an update."
+    else if (application?.status === "pending") showApplicationForm = true
     else if (application?.status === "approved") applicationMessage = "Your seller application is approved. Open the seller dashboard to get started."
     else showApplicationForm = true
   } else if (role === "seller" && slug === "listings") { const result = await getMyListings(); rows = result.data ?? []; kind = "listings"; emptyText = "You have not created a listing yet." }

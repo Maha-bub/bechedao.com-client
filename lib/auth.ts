@@ -58,6 +58,7 @@ export const auth = betterAuth({
         defaultValue: "user",
       },
       sellerStatus: { type: "string", required: false, input: false },
+      premiumStatus: { type: "string", required: false, input: false, defaultValue: "inactive" },
       phone: { type: "string", required: false, input: true },
       address: { type: "string", required: false, input: true },
       businessName: { type: "string", required: false, input: true },
@@ -115,6 +116,7 @@ export const auth = betterAuth({
           const protectedFields = [
             "role",
             "sellerStatus",
+            "premiumStatus",
             "isBanned",
             "wishlist",
           ];
