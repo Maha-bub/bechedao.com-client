@@ -52,12 +52,27 @@ function NavLinks({ pathname }: { pathname: string }) {
   )
 }
 
+function SearchForm() {
+  return (
+    <form action="/browse" role="search" className="flex items-center gap-1">
+      <input
+        type="search"
+        name="search"
+        aria-label="Search listings"
+        placeholder="Search…"
+        className="hidden h-9 w-44 rounded-full border bg-muted/40 px-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:block"
+      />
+      <button type="submit" aria-label="Search listings" className={iconButtonClass}>
+        <Search className="size-5" strokeWidth={1.75} />
+      </button>
+    </form>
+  )
+}
+
 function Actions() {
   return (
     <div className="flex items-center gap-1">
-      <Link href="/browse" aria-label="Search listings" className={iconButtonClass}>
-        <Search className="size-5" strokeWidth={1.75} />
-      </Link>
+      <SearchForm />
 
       <Profile className="mx-0.5" />
 

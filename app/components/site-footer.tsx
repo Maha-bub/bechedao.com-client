@@ -10,6 +10,19 @@ export function SiteFooter() {
           <p className="max-w-xs text-sm leading-6 text-muted-foreground">
             A thoughtful marketplace to find pre-loved treasures and give good things a new home.
           </p>
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            <li>
+              <a href="mailto:hello@bechedaw.com" className="hover:text-foreground">
+                hello@bechedaw.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+8801700000000" className="hover:text-foreground">
+                +880 1700-000000
+              </a>
+            </li>
+            <li>House 12, Road 5, Dhanmondi, Dhaka 1205</li>
+          </ul>
         </div>
         <div><h2 className="mb-3 font-semibold">Explore</h2><ul className="space-y-2 text-sm text-muted-foreground"><li><Link href="/browse">Browse listings</Link></li><li><Link href="/categories">Categories</Link></li><li><Link href="/become-seller">Become a seller</Link></li></ul></div>
         <div><h2 className="mb-3 font-semibold">Bechedaw.com</h2><ul className="space-y-2 text-sm text-muted-foreground"><li><Link href="/about">About us</Link></li><li><Link href="/contact">Contact</Link></li><li><Link href="/terms">Terms</Link></li></ul></div>
