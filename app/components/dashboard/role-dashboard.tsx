@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 
+import { AdminAnalytics } from "@/app/components/dashboard/admin-analytics"
 import {
   Card,
   CardContent,
@@ -14,7 +15,7 @@ import {
   dashboardSectionHref,
   type Role,
 } from "@/lib/dashboard"
-import type { DashboardStats } from "@/lib/types"
+import type { AdminDashboardStats, DashboardStats } from "@/lib/types"
 
 function firstName(name: string | null | undefined, email: string) {
   const source = (name ?? "").trim()
@@ -138,7 +139,8 @@ export function RoleDashboard({
         </section>
       )}
       {role === "seller" && Array.isArray(stats?.monthlyRevenue) && <section className="rounded-2xl border bg-card p-5"><h2 className="font-semibold">Monthly revenue</h2><div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">{(stats.monthlyRevenue as { month: string; revenue: number }[]).map((item) => <div key={item.month} className="rounded-lg bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{item.month}</p><p className="mt-1 text-sm font-semibold">৳{item.revenue.toLocaleString()}</p></div>)}</div></section>}
-      {role === "admin" && Array.isArray(stats?.monthlyOrders) && <section className="rounded-2xl border bg-card p-5"><h2 className="font-semibold">Monthly orders</h2><div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">{(stats.monthlyOrders as { month: string; count: number }[]).map((item) => <div key={item.month} className="rounded-lg bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{item.month}</p><p className="mt-1 text-sm font-semibold">{item.count} orders</p></div>)}</div><p className="mt-3 text-xs text-muted-foreground">Listing and seller approval trends are included in platform analytics.</p></section>}
+      {role === "admin" && Array.isArray(stats?.monthlyOrders) && <section className="rounded-2xl border bg-card p-5"><h2 className="font-semibold">Monthly orders</h2><div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">{(stats.monthlyOrders as { month: string; count: number }[]).map((item) => <div key={item.month} className="rounded-lg bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{item.month}</p><p className="mt-1 text-sm font-semibold">{item.count} orders</p></div>)}</div></section>}
+      {role === "admin" && stats && <AdminAnalytics stats={stats as AdminDashboardStats} />}
     </div>
   )
 }

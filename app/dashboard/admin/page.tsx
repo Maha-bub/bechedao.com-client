@@ -1,5 +1,5 @@
-import { AdminOverview } from "@/app/components/dashboard/admin-overview"
 import { AdminOverviewError } from "@/app/components/dashboard/admin-overview-error"
+import { RoleDashboard } from "@/app/components/dashboard/role-dashboard"
 import { getAdminDashboardStats, getAdminListings, getAdminUsers, getSellerApplications } from "@/lib/api/api"
 import { requireRole } from "@/lib/require-role"
 
@@ -25,5 +25,5 @@ export default async function AdminDashboardPage() {
     totalListings: listingsResult.meta?.total ?? 0,
     totalPendingListings: pendingListingsResult.meta?.total ?? 0,
   }
-  return <AdminOverview name={session.user.name ?? ""} email={session.user.email} stats={stats}/>
+  return <RoleDashboard role="admin" name={session.user.name ?? ""} email={session.user.email} stats={stats}/>
 }
