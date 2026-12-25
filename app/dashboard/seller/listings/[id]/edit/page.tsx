@@ -9,7 +9,7 @@ export default async function EditListingPage({ params }: { params: Promise<{ id
   if (session.user.sellerStatus !== "approved") redirect("/dashboard/seller")
   const profile = await getMyProfile()
   if (!profile.success) return <PremiumPanel active={false} available={false}/>
-  if (profile.data?.premiumStatus !== "active") return <PremiumPanel active={false}/>
+  if (profile.data?.premiumStatus !== "active") return <PremiumPanel active={false} priceBdt={profile.data?.premiumPriceBdt}/>
   const { id } = await params
   const [listingResult, categoryResult] = await Promise.all([getListing(id, true), getCategories()])
   if (!listingResult.success || !listingResult.data || listingResult.data.sellerId !== session.user.id) notFound()

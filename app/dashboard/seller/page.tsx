@@ -17,5 +17,5 @@ export default async function SellerDashboardPage({ searchParams }: { searchPara
   }
 
   const [stats, profile] = await Promise.all([getDashboardStats("seller"), getMyProfile()])
-  return <div className="space-y-6"><PremiumPanel active={profile.data?.premiumStatus === "active"} available={profile.success} success={(await searchParams).premium === "success"}/><RoleDashboard role="seller" name={session.user.name ?? ""} email={session.user.email} stats={stats.data ?? undefined}/></div>
+  return <div className="space-y-6"><PremiumPanel active={profile.data?.premiumStatus === "active"} available={profile.success} priceBdt={profile.data?.premiumPriceBdt} success={(await searchParams).premium === "success"}/><RoleDashboard role="seller" name={session.user.name ?? ""} email={session.user.email} stats={stats.data ?? undefined}/></div>
 }

@@ -88,6 +88,8 @@ export type UserRecord = {
   role?: string
   sellerStatus?: string
   premiumStatus?: string
+  /** One-time premium price from server config (present on /users/me). */
+  premiumPriceBdt?: number
   isBanned?: boolean
   [key: string]: unknown
 }

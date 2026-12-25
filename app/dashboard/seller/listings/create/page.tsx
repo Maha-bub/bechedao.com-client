@@ -10,7 +10,7 @@ export default async function CreateListingPage() {
   if (session.user.sellerStatus !== "approved") redirect("/dashboard/seller")
   const profile = await getMyProfile()
   if (!profile.success) return <PremiumPanel active={false} available={false}/>
-  if (profile.data?.premiumStatus !== "active") return <div className="space-y-5"><div><h1 className="text-2xl font-bold">Create listing</h1><p className="text-sm text-muted-foreground">Activate seller premium to create products.</p></div><PremiumPanel active={false}/></div>
+  if (profile.data?.premiumStatus !== "active") return <div className="space-y-5"><div><h1 className="text-2xl font-bold">Create listing</h1><p className="text-sm text-muted-foreground">Activate seller premium to create products.</p></div><PremiumPanel active={false} priceBdt={profile.data?.premiumPriceBdt}/></div>
   const result = await getCategories()
   return <div className="space-y-5"><div><h1 className="text-2xl font-bold">Create listing</h1><p className="text-sm text-muted-foreground">New listings go to the admin review queue.</p></div>{result.data?.length ? <ListingForm categories={result.data.map((item) => item.name)}/> : <p className="rounded-xl border p-5 text-sm text-muted-foreground">Categories are not available yet. Please try again later.</p>}</div>
 }
