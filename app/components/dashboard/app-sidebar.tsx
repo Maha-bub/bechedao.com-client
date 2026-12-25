@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { Logo } from "@/app/components/logo"
+import { ProfileAvatar } from "@/app/components/profile-avatar"
 import {
   Sidebar,
   SidebarContent,
@@ -25,17 +26,6 @@ import {
   type Role,
 } from "@/lib/dashboard"
 
-function initials(name: string | null | undefined, email: string) {
-  const source = (name ?? "").trim() || email
-  return (
-    source
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part.charAt(0).toUpperCase())
-      .join("") || "?"
-  )
-}
-
 /**
  * Role-based dashboard navigation. Rendered by the server layout
  * (app/dashboard/layout.tsx) inside <SidebarProvider>.
@@ -44,10 +34,12 @@ export function AppSidebar({
   role,
   name,
   email,
+  image,
 }: {
   role: Role
   name: string
   email: string
+  image?: string | null
 }) {
   const pathname = usePathname()
   // "Overview" lands on the visitor's own role dashboard.
@@ -111,12 +103,7 @@ export function AppSidebar({
       <SidebarFooter>
         <SidebarSeparator />
         <div className="flex items-center gap-2 p-2">
-          <span
-            aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[11px] font-semibold text-white"
-          >
-            {initials(name, email)}
-          </span>
+          <ProfileAvatar image={image} name={name} email={email} className="size-8 text-[11px]" />
           <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
             <span className="truncate text-sm leading-tight font-medium">
               {name || email}

@@ -21,7 +21,7 @@ export default async function DashboardLayout({
 
   return (
     <SidebarProvider>
-      {!sellerPending && <AppSidebar role={role} name={session.user.name ?? ""} email={session.user.email} />}
+      {!sellerPending && <AppSidebar role={role} name={session.user.name ?? ""} email={session.user.email} image={session.user.image} />}
 
       <SidebarInset>
         <div className="sticky top-[var(--site-header-h,3.75rem)] z-10 flex h-14 items-center gap-3 border-b bg-background px-4">

@@ -27,7 +27,7 @@ const iconButtonClass =
 
 function NavLinks({ pathname }: { pathname: string }) {
   return (
-    <ul className="flex items-center gap-5 whitespace-nowrap">
+    <ul className="flex flex-col items-center gap-1 lg:flex-row lg:gap-5 lg:whitespace-nowrap">
       {NAV.map((item) => {
         const active =
           item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
@@ -136,10 +136,8 @@ export function Header() {
           className={`${menuOpen ? "block" : "hidden"} order-4 w-full border-t pt-3 lg:order-2 lg:block lg:w-auto lg:flex-1 lg:border-0 lg:pt-0`}
           onClick={() => setMenuOpen(false)}
         >
-          <div className="flex justify-center overflow-x-auto">
-            <div className="flex flex-col items-center gap-1 lg:flex-row lg:gap-5">
-              <NavLinks pathname={pathname} />
-            </div>
+          <div className="flex justify-center">
+            <NavLinks pathname={pathname} />
           </div>
         </nav>
 

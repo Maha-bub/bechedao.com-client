@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import * as React from "react"
 
 import { GoogleIcon } from "@/app/components/google-icon"
+import { ProfileAvatar } from "@/app/components/profile-avatar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -43,6 +44,16 @@ function validate(form: FormData): Notice | null {
   if (role !== "user" && role !== "seller")
     return { title: "Account type", description: "Choose how you'll use BecheDao." }
 
+  const image = String(form.get("image") ?? "").trim()
+  if (image) {
+    try {
+      const url = new URL(image)
+      if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error()
+    } catch {
+      return { title: "Profile image", description: "Enter a valid image URL starting with http:// or https://." }
+    }
+  }
+
   return null
 }
 
@@ -66,6 +77,7 @@ export function SignUpForm() {
   const router = useRouter()
   const [pending, setPending] = React.useState(false)
   const [socialPending, setSocialPending] = React.useState(false)
+  const [image, setImage] = React.useState("")
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -84,6 +96,7 @@ export function SignUpForm() {
         email: String(form.get("email")).trim(),
         password: String(form.get("password")),
         role: String(form.get("role")) as Role,
+        image: String(form.get("image") ?? "").trim() || undefined,
       })
 
       if (error) {
@@ -212,6 +225,27 @@ export function SignUpForm() {
             placeholder="Password"
             className="h-11"
           />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="image">Profile image URL (optional)</Label>
+          <div className="flex items-center gap-3">
+            <ProfileAvatar image={image} name="Your profile" className="size-11 text-sm" />
+            <Input
+              id="image"
+              name="image"
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              placeholder="https://example.com/your-photo.jpg"
+              value={image}
+              onChange={(event) => setImage(event.target.value)}
+              className="h-11 min-w-0 flex-1"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Add a public image link. You can change it later in your profile.
+          </p>
         </div>
 
         <RadioGroup

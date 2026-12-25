@@ -1,7 +1,16 @@
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Logo } from "@/app/components/logo"
 
 export function SiteFooter() {
+  const pathname = usePathname()
+
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+    return null
+  }
+
   return (
     <footer className="mt-20 border-t bg-muted/30">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">

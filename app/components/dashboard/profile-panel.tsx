@@ -25,10 +25,12 @@ import { Label } from "@/components/ui/label"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { updateMyProfile } from "@/lib/api/api"
+import { ProfileAvatar } from "@/app/components/profile-avatar"
 import { BadgeCheck, Trash2 } from "lucide-react"
 
 type ProfileUser = {
   name: string
+  image: string
   email: string
   roleLabel: string
   memberSince: string
@@ -66,6 +68,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
   const router = useRouter()
 
   const [name, setName] = React.useState(user.name)
+  const [image, setImage] = React.useState(user.image)
   const [phone, setPhone] = React.useState(user.phone)
   const [address, setAddress] = React.useState(user.address)
   const [saving, setSaving] = React.useState(false)
@@ -89,11 +92,17 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
       })
       return
     }
-    if (trimmed === user.name && phone === user.phone && address === user.address) return
+    const nextImage = image.trim()
+    if (trimmed === user.name && nextImage === user.image && phone === user.phone && address === user.address) return
 
     setSaving(true)
     const [{ error }, profileResult] = await Promise.all([
-      trimmed === user.name ? Promise.resolve({ error: null }) : authClient.updateUser({ name: trimmed }),
+      trimmed === user.name && nextImage === user.image
+        ? Promise.resolve({ error: null })
+        : authClient.updateUser({
+            ...(trimmed !== user.name ? { name: trimmed } : {}),
+            ...(nextImage !== user.image ? { image: nextImage || null } : {}),
+          }),
       updateMyProfile({ phone, address }),
     ])
     setSaving(false)
@@ -170,7 +179,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
     router.refresh()
   }
 
-  const nameUnchanged = name.trim() === user.name && phone === user.phone && address === user.address
+  const profileUnchanged = name.trim() === user.name && image.trim() === user.image && phone === user.phone && address === user.address
 
   return (
     <div className="flex flex-col gap-6">
@@ -190,6 +199,9 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
+          <Detail label="Profile image">
+            <ProfileAvatar image={user.image} name={user.name} email={user.email} className="size-14 text-base" />
+          </Detail>
           <Detail label="Name">{user.name || "—"}</Detail>
 
           <Detail label="Email">
@@ -222,7 +234,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
       <Card>
         <CardHeader>
           <CardTitle>Edit profile</CardTitle>
-          <CardDescription>Update your display name.</CardDescription>
+          <CardDescription>Update your display name, profile image, and contact details.</CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -241,6 +253,23 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
                 disabled={saving}
               />
             </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <Label htmlFor="profile-image">Profile image URL</Label>
+              <div className="flex items-center gap-2">
+                <ProfileAvatar image={image} name={name} email={user.email} className="size-10 text-xs" />
+                <Input
+                  id="profile-image"
+                  type="url"
+                  inputMode="url"
+                  autoComplete="url"
+                  placeholder="https://example.com/photo.jpg"
+                  value={image}
+                  onChange={(event) => setImage(event.target.value)}
+                  className="h-11 min-w-0"
+                  disabled={saving}
+                />
+              </div>
+            </div>
             <div className="flex flex-1 flex-col gap-2">
               <Label htmlFor="profile-phone">Phone</Label>
               <Input id="profile-phone" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={20} disabled={saving} />
@@ -252,7 +281,7 @@ export function ProfilePanel({ user }: { user: ProfileUser }) {
             <Button
               type="submit"
               className="h-11 sm:w-36"
-              disabled={saving || nameUnchanged}
+              disabled={saving || profileUnchanged}
             >
               {saving ? "Saving…" : "Save changes"}
             </Button>

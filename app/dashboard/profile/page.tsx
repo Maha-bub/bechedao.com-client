@@ -20,6 +20,7 @@ export default async function ProfilePage() {
     <ProfilePanel
       user={{
         name: session.user.name ?? "",
+        image: session.user.image ?? "",
         email: session.user.email,
         roleLabel: ROLE_LABEL[role],
         memberSince: dateFmt.format(new Date(session.user.createdAt)),

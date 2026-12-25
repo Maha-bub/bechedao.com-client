@@ -5422,3 +5422,928 @@ MongoServerSelectionError: getaddrinfo ENOTFOUND ac-05c2lmt-shard-00-00.uhujvlp.
  GET / 200 in 125ms (next.js: 2ms, application-code: 123ms)
  GET /api/auth/get-session 200 in 175ms (next.js: 11ms, application-code: 164ms)
  GET / 200 in 209ms (next.js: 1.0ms, application-code: 208ms)
+ GET /api/auth/get-session 200 in 1005ms (next.js: 33ms, application-code: 972ms)
+ GET /api/auth/get-session 200 in 827ms (next.js: 13ms, application-code: 814ms)
+ GET /api/auth/get-session 200 in 433ms (next.js: 10ms, application-code: 424ms)
+ GET /api/auth/get-session 200 in 949ms (next.js: 12ms, application-code: 937ms)
+Γ¿» ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+  [90m 6 |[0m [36mimport[0m { [33mAssistantWidget[0m } [36mfrom[0m [32m"@/app/components/assistant-widget"[0m
+  [90m 7 |[0m [36mimport[0m { [33mHeader[0m } [36mfrom[0m [32m"@/app/components/header"[0m
+[31m[1m>[0m [90m 8 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m 
+[32m"@/app/components/site-footer"[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 9 |[0m [36mimport[0m { cn } [36mfrom[0m [32m"@/lib/utils"[0m;
+  [90m10 |[0m
+  [90m11 |[0m [36mexport[0m [36mconst[0m metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist.
+
+
+Γ£ô Compiled in 17.7s
+Γùï Compiling /_error ...
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+ GET /dashboard/admin/profile 500 in 16.0s (next.js: 12.4s, application-code: 3.5s)
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] Uncaught Error: ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist.
+
+
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+Γ£ô Compiled in 2.9s
+ GET /dashboard/admin/profile 200 in 1110ms (next.js: 2ms, application-code: 1108ms)
+ GET / 200 in 444ms (next.js: 5ms, application-code: 439ms)
+ GET /api/auth/jwks 200 in 134ms (next.js: 22ms, application-code: 112ms)
+ GET /dashboard/seller/listings/create 200 in 4.6s (next.js: 156ms, application-code: 4.5s)
+ GET /dashboard/admin/profile 200 in 6.7s (next.js: 1.7ms, application-code: 6.7s)
+ GET /api/auth/get-session 200 in 401ms (next.js: 1.7ms, application-code: 399ms)
+ GET / 200 in 333ms (next.js: 1.5ms, application-code: 331ms)
+ POST /dashboard/admin/profile 200 in 606ms (next.js: 1.1ms, application-code: 605ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 506ms lib/api/api.ts
+ POST / 200 in 923ms (next.js: 1.6ms, application-code: 921ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 891ms lib/api/api.ts
+Γ£ô Compiled in 2.3s
+ GET / 200 in 666ms (next.js: 50ms, application-code: 615ms)
+ GET / 200 in 457ms (next.js: 30ms, application-code: 427ms)
+ GET /dashboard/seller/listings/create 200 in 811ms (next.js: 132ms, application-code: 679ms)
+ GET /dashboard 200 in 385ms (next.js: 36ms, application-code: 349ms)
+ POST /dashboard 200 in 484ms (next.js: 1.8ms, application-code: 482ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 455ms lib/api/api.ts
+ POST /dashboard/admin 200 in 509ms (next.js: 2ms, application-code: 507ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 465ms lib/api/api.ts
+ GET /dashboard/admin 200 in 1928ms (next.js: 99ms, application-code: 1829ms)
+ GET /dashboard/admin 200 in 1893ms (next.js: 6ms, application-code: 1887ms)
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+ GET /api/auth/get-session 200 in 162ms (next.js: 9ms, application-code: 152ms)
+ GET /dashboard 200 in 300ms (next.js: 8ms, application-code: 292ms)
+ POST /dashboard 200 in 374ms (next.js: 2ms, application-code: 371ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 345ms lib/api/api.ts
+ POST /dashboard/user 200 in 304ms (next.js: 1.3ms, application-code: 303ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 291ms lib/api/api.ts
+ GET /dashboard/user 200 in 789ms (next.js: 60ms, application-code: 729ms)
+ GET /dashboard/user 200 in 752ms (next.js: 3ms, application-code: 749ms)
+ GET /api/auth/get-session 200 in 164ms (next.js: 15ms, application-code: 149ms)
+ GET /api/auth/get-session 200 in 138ms (next.js: 0.9ms, application-code: 137ms)
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+[browser] ./app/layout.tsx:8:1
+Error: Export SiteFooter doesn't exist in target module
+   6 | import { AssistantWidget } from "@/app/components/assistant-widget"
+   7 | import { Header } from "@/app/components/header"
+>  8 | import { SiteFooter } from "@/app/components/site-footer"
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { cn } from "@/lib/utils";
+  10 |
+  11 | export const metadata = {
+
+The export SiteFooter was not found in module [project]/app/components/site-footer.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the 
+requested export doesn't exist. 
+ GET /api/auth/get-session 200 in 159ms (next.js: 11ms, application-code: 148ms)
+ GET /api/auth/get-session 200 in 154ms (next.js: 13ms, application-code: 142ms)
+Γ£ô Compiled in 414ms
+Γ£ô Compiled in 321ms
+Γ£ô Compiled in 940ms
+Γ£ô Compiled in 643ms
+Γ£ô Compiled in 187ms
+ GET /api/auth/jwks 200 in 74ms (next.js: 20ms, application-code: 55ms)
+ GET /dashboard/seller/listings/create 200 in 953ms (next.js: 3ms, application-code: 950ms)
+ GET /dashboard/user 200 in 1255ms (next.js: 19ms, application-code: 1236ms)
+ GET /dashboard/admin 200 in 1858ms (next.js: 10ms, application-code: 1848ms)
+Γ£ô Compiled in 163ms
+Γ£ô Compiled in 183ms
+Γ£ô Compiled in 384ms
+Γ£ô Compiled in 134ms
+Γ£ô Compiled in 154ms
+ GET /dashboard/seller/listings/create 200 in 1045ms (next.js: 24ms, application-code: 1021ms)
+ GET /dashboard/user 200 in 1223ms (next.js: 2ms, application-code: 1220ms)
+ GET /dashboard/admin 200 in 1488ms (next.js: 28ms, application-code: 1460ms)
+Γ£ô Compiled in 325ms
+ GET /api/auth/get-session 200 in 817ms (next.js: 9ms, application-code: 808ms)
+ GET /api/auth/get-session 200 in 801ms (next.js: 18ms, application-code: 783ms)
+[browser] Uncaught Error: Base UI error #31: MenuGroupContext is missing. Menu group parts must be used within 
+<Menu.Group> or <Menu.RadioGroup>.
+    at DropdownMenuLabel (components/ui/dropdown-menu.tsx:63:5)
+    at NotificationBell (app/components/dashboard/notification-bell.tsx:104:38)
+    at DashboardLayout (app\dashboard\layout.tsx:33:15)
+  61 | }) {
+  62 |   return (
+> 63 |     <MenuPrimitive.GroupLabel
+     |     ^
+  64 |       data-slot="dropdown-menu-label"
+  65 |       data-inset={inset}
+  66 |       className={cn(
+ GET /api/auth/jwks 200 in 63ms (next.js: 10ms, application-code: 54ms)
+ GET /api/auth/get-session 200 in 151ms (next.js: 3ms, application-code: 148ms)
+ GET /dashboard/seller/listings/create 200 in 3.1s (next.js: 2ms, application-code: 3.1s)
+ POST /dashboard/seller/listings/create 200 in 1451ms (next.js: 3ms, application-code: 1448ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 1436ms lib/api/api.ts
+ GET /categories 200 in 136ms (next.js: 16ms, application-code: 119ms)
+ GET /api/auth/get-session 200 in 164ms (next.js: 13ms, application-code: 151ms)
+ GET /categories 200 in 100ms (next.js: 2ms, application-code: 98ms)
+ GET /categories/Electronics%20%26%20Gadgets 200 in 1413ms (next.js: 1055ms, application-code: 358ms)
+Γ¿» upstream image response failed for https://example.com/p5.jpg 404
+ GET /api/auth/get-session 200 in 4.1s (next.js: 8ms, application-code: 4.1s)
+ GET /dashboard 200 in 7.8s (next.js: 4ms, application-code: 7.8s)
+ GET /categories 200 in 711ms (next.js: 3ms, application-code: 708ms)
+ POST /dashboard 200 in 3.9s (next.js: 1.7ms, application-code: 3.9s)
+  ΓööΓöÇ ╞Æ getNotifications() in 3861ms lib/api/api.ts
+ POST /dashboard 200 in 331ms (next.js: 3ms, application-code: 328ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 295ms lib/api/api.ts
+ GET /categories/Electronics%20%26%20Gadgets 200 in 457ms (next.js: 14ms, application-code: 443ms)
+ GET /dashboard/admin 200 in 2.2s (next.js: 4ms, application-code: 2.2s)
+Γ¿» upstream image response failed for https://example.com/p5.jpg 404
+ GET /dashboard/admin 200 in 2.5s (next.js: 2ms, application-code: 2.5s)
+ GET /api/auth/get-session 200 in 170ms (next.js: 11ms, application-code: 159ms)
+ GET /api/auth/get-session 200 in 177ms (next.js: 12ms, application-code: 165ms)
+ GET /api/auth/get-session 200 in 161ms (next.js: 10ms, application-code: 151ms)
+ GET /api/auth/get-session 200 in 161ms (next.js: 11ms, application-code: 151ms)
+ GET /api/auth/get-session 200 in 169ms (next.js: 14ms, application-code: 154ms)
+ GET /api/auth/get-session 200 in 183ms (next.js: 26ms, application-code: 157ms)
+ GET /api/auth/get-session 200 in 168ms (next.js: 12ms, application-code: 156ms)
+ GET /categories 200 in 154ms (next.js: 7ms, application-code: 146ms)
+ GET /categories/Beauty%20%26%20Personal%20Care 200 in 144ms (next.js: 17ms, application-code: 127ms)
+ GET /about 200 in 71ms (next.js: 18ms, application-code: 53ms)
+ GET /contact 200 in 111ms (next.js: 59ms, application-code: 52ms)
+ GET /api/auth/get-session 200 in 163ms (next.js: 8ms, application-code: 155ms)
+ GET / 200 in 175ms (next.js: 3ms, application-code: 172ms)
+ GET /categories 200 in 105ms (next.js: 3ms, application-code: 102ms)
+ GET /dashboard 200 in 243ms (next.js: 2ms, application-code: 241ms)
+ GET /api/auth/jwks 200 in 64ms (next.js: 9ms, application-code: 55ms)
+ POST /dashboard/user 200 in 276ms (next.js: 1.5ms, application-code: 275ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 258ms lib/api/api.ts
+ POST /dashboard 200 in 447ms (next.js: 1.8ms, application-code: 445ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 432ms lib/api/api.ts
+ GET /dashboard/user 200 in 679ms (next.js: 3ms, application-code: 676ms)
+ GET /dashboard/user 200 in 624ms (next.js: 2ms, application-code: 622ms)
+ GET /api/auth/get-session 200 in 160ms (next.js: 11ms, application-code: 150ms)
+ GET /api/auth/get-session 200 in 160ms (next.js: 9ms, application-code: 151ms)
+ GET /contact 200 in 201ms (next.js: 0.9ms, application-code: 200ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This 
+won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/contact" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <LoadingBoundaryProvider loading={[...]}>
+                      <SegmentViewNode type="layout" pagePath="layout.tsx">
+                        <SegmentTrieNode>
+                        <link>
+                        <script>
+                        <script>
+                        <script>
+                        <script>
+                        <script>
+                        <script>
+                        <script>
+                        <RootLayout>
+                          <html lang="en" suppressHydrationWarning={true} className="antialiase...">
+                            <body
+-                             data-new-gr-c-s-check-loaded="14.1356.0"
+-                             data-gr-ext-installed=""
+                            >
+                  ...
+ 
+ GET /api/auth/get-session 200 in 177ms (next.js: 10ms, application-code: 167ms)
+ GET /api/auth/get-session 200 in 164ms (next.js: 10ms, application-code: 154ms)
+ GET / 200 in 373ms (next.js: 8ms, application-code: 365ms)
+ GET /api/auth/get-session 200 in 1166ms (next.js: 15ms, application-code: 1151ms)
+ GET / 200 in 156ms (next.js: 1.8ms, application-code: 154ms)
+ GET /dashboard 200 in 399ms (next.js: 2.0ms, application-code: 397ms)
+ GET /api/auth/jwks 200 in 393ms (next.js: 1.0ms, application-code: 392ms)
+ POST /dashboard 200 in 1906ms (next.js: 1.8ms, application-code: 1905ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 1893ms lib/api/api.ts
+ POST /dashboard/admin 200 in 2.3s (next.js: 1.6ms, application-code: 2.3s)
+  ΓööΓöÇ ╞Æ getNotifications() in 2276ms lib/api/api.ts
+ POST /api/auth/sign-out 200 in 1636ms (next.js: 10ms, application-code: 1626ms)
+ GET /api/auth/get-session 200 in 29ms (next.js: 8ms, application-code: 21ms)
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__04papn529lcue._.js?11:508:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__04papn529lcue._.js?11:508:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at DashboardLayout (about://React/Server/file:///C:/Projects/Assignment-10/bechedao.com-client/.next/dev/server/chu
+nks/ssr/%255Broot-of-the-server%255D__0d8b3zetszy48._.js?id=%255Bproject%255D/app/dashboard/layout.tsx+%255Bapp-rsc%255
+D+(ecmascript)?132:75:288) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at DashboardLayout (about://React/Server/file:///C:/Projects/Assignment-10/bechedao.com-client/.next/dev/server/chu
+nks/ssr/%255Broot-of-the-server%255D__0d8b3zetszy48._.js?id=%255Bproject%255D/app/dashboard/layout.tsx+%255Bapp-rsc%255
+D+(ecmascript)?132:75:288) 
+ GET /dashboard/admin 200 in 5.8s (next.js: 2ms, application-code: 5.8s)
+ GET /dashboard/admin 200 in 6.0s (next.js: 3ms, application-code: 6.0s)
+ GET /sign-in 200 in 265ms (next.js: 61ms, application-code: 205ms)
+ GET /sign-in 200 in 69ms (next.js: 2ms, application-code: 67ms)
+ GET /sign-up 200 in 85ms (next.js: 14ms, application-code: 71ms)
+ GET / 200 in 844ms (next.js: 2ms, application-code: 842ms)
+  Reload env: .env
+Γ£ô Compiled in 2.7s
+ GET /sign-up 200 in 3.7s (next.js: 3.4s, application-code: 317ms)
+ GET /sign-up 200 in 72ms (next.js: 3ms, application-code: 69ms)
+ GET /categories 200 in 5.7s (next.js: 338ms, application-code: 5.4s)
+ GET /categories 200 in 6.5s (next.js: 1.4ms, application-code: 6.5s)
+  Reload env: .env
+ GET /categories 200 in 1077ms (next.js: 61ms, application-code: 1016ms)
+ GET /sign-up 200 in 1340ms (next.js: 271ms, application-code: 1069ms)
+ GET /categories 200 in 407ms (next.js: 198ms, application-code: 208ms)
+ GET /sign-up 200 in 223ms (next.js: 126ms, application-code: 96ms)
+ GET /api/auth/get-session 200 in 4.2s (next.js: 3.7s, application-code: 516ms)
+ GET /sign-up 200 in 2.6s (next.js: 3ms, application-code: 2.6s)
+ GET /api/auth/get-session 200 in 25ms (next.js: 11ms, application-code: 14ms)
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?23:139:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?23:139:272) 
+ GET /sign-in 200 in 226ms (next.js: 124ms, application-code: 103ms)
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase')
+    at onKeyDown (components/theme-provider.tsx:50:21)
+  48 |       }
+  49 |
+> 50 |       if (event.key.toLowerCase() !== "d") {
+     |                     ^
+  51 |         return
+  52 |       }
+  53 |
+[2m2026-12-25T10:28:04.911Z[0m [31mERROR[0m [1m[Better Auth]:[0m Invalid origin: http://localhost:3000
+ POST /api/auth/sign-in/email 403 in 84ms (next.js: 15ms, application-code: 69ms)
+ GET /api/auth/get-session 200 in 25ms (next.js: 11ms, application-code: 14ms)
+ GET /dashboard/user 200 in 1339ms (next.js: 766ms, application-code: 573ms)
+ GET /api/auth/get-session 200 in 24ms (next.js: 14ms, application-code: 10ms)
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1538:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:761:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?27:139:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1538:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:777:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?27:139:272) 
+ GET /sign-in 200 in 115ms (next.js: 1.3ms, application-code: 113ms)
+ GET /api/auth/get-session 200 in 79ms (next.js: 1.5ms, application-code: 78ms)
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?23:139:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?23:139:272) 
+ GET / 200 in 1073ms (next.js: 158ms, application-code: 915ms)
+ GET /sign-in 200 in 45ms (next.js: 2ms, application-code: 42ms)
+[2m2026-12-25T10:33:05.136Z[0m [31mERROR[0m [1m[Better Auth]:[0m Invalid origin: http://localhost:3000
+ POST /api/auth/sign-in/social 403 in 25ms (next.js: 9ms, application-code: 17ms)
+  Reload env: .env
+ GET /sign-in 200 in 411ms (next.js: 252ms, application-code: 159ms)
+ GET /sign-in 200 in 48ms (next.js: 2ms, application-code: 46ms)
+ GET /categories 200 in 152ms (next.js: 34ms, application-code: 118ms)
+  Reload env: .env
+ GET /categories 200 in 640ms (next.js: 200ms, application-code: 440ms)
+ GET /sign-in 200 in 450ms (next.js: 187ms, application-code: 263ms)
+ GET /sign-in 200 in 179ms (next.js: 3ms, application-code: 176ms)
+ GET /api/auth/get-session 200 in 1090ms (next.js: 206ms, application-code: 885ms)
+ POST /api/auth/sign-in/social 200 in 163ms (next.js: 1.0ms, application-code: 162ms)
+ GET /api/auth/callback/google?state=uIpZq2DgsqDzpjQxAAKjez94gxFnRdPT&iss=https%3A%2F%2Faccounts.google.com&code=4%2F0Abco6UlF6UJmVlT40EKgURI6nYU-7UanrmyTCeumOMEvsIqop2WrKAR5pW2aRu1PZJfs5w&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=0&prompt=none 302 in 1026ms (next.js: 13ms, application-code: 1012ms)
+ GET /dashboard 200 in 1024ms (next.js: 334ms, application-code: 690ms)
+ GET /api/auth/get-session 200 in 183ms (next.js: 8ms, application-code: 175ms)
+ POST /dashboard 200 in 336ms (next.js: 1.3ms, application-code: 335ms)
+ POST /dashboard/user 200 in 215ms (next.js: 14ms, application-code: 201ms)
+ GET /api/auth/get-session 200 in 162ms (next.js: 1.1ms, application-code: 160ms)
+ POST /dashboard/user 200 in 479ms (next.js: 1.0ms, application-code: 478ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 459ms lib/api/api.ts
+ GET /dashboard/user 200 in 1000ms (next.js: 2ms, application-code: 998ms)
+ POST /dashboard/user 200 in 429ms (next.js: 1.2ms, application-code: 427ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 417ms lib/api/api.ts
+ GET /api/auth/get-session 200 in 190ms (next.js: 7ms, application-code: 183ms)
+ GET /api/auth/get-session 200 in 171ms (next.js: 11ms, application-code: 160ms)
+ GET /api/auth/get-session 200 in 33ms (next.js: 17ms, application-code: 17ms)
+ GET /sign-in 200 in 55ms (next.js: 1.8ms, application-code: 53ms)
+ GET /sign-in 200 in 99ms (next.js: 12ms, application-code: 87ms)
+ POST /api/auth/sign-in/social 200 in 98ms (next.js: 11ms, application-code: 88ms)
+ GET /api/auth/callback/google?state=LzLe9m5MblS_pLLQE1x0qXuoOTGL92En&iss=https%3A%2F%2Faccounts.google.com&code=4%2F0Abco6UlV-n6E-gz0lQaj9k3J-3ql1-MUO73mUOl7H1GtsSD_oKXeNIRND1lBcJSRh2kEXA&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none 302 in 818ms (next.js: 1.8ms, application-code: 816ms)
+ GET /dashboard 200 in 433ms (next.js: 1.6ms, application-code: 432ms)
+ GET /api/auth/get-session 200 in 304ms (next.js: 19ms, application-code: 285ms)
+ POST /dashboard 200 in 607ms (next.js: 2ms, application-code: 605ms)
+ POST /dashboard/user 200 in 352ms (next.js: 2ms, application-code: 349ms)
+ GET /api/auth/get-session 200 in 174ms (next.js: 3ms, application-code: 171ms)
+ GET /dashboard/user 200 in 1236ms (next.js: 2ms, application-code: 1233ms)
+ POST /dashboard/user 200 in 579ms (next.js: 2ms, application-code: 577ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 557ms lib/api/api.ts
+ POST /dashboard/user 200 in 462ms (next.js: 2ms, application-code: 459ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 439ms lib/api/api.ts
+ POST /api/auth/sign-out 200 in 272ms (next.js: 10ms, application-code: 263ms)
+ GET /sign-in 200 in 57ms (next.js: 1.7ms, application-code: 55ms)
+ GET /api/auth/get-session 200 in 13ms (next.js: 2ms, application-code: 11ms)
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?27:139:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at Actions (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:446:215)
+    at Header (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:565:233)
+    at RootLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver%5Cch
+unks%5Cssr%5C%5Broot-of-the-server%5D__0h42p2s7cnjwh._.js?27:139:272) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:756:219)
+    at DashboardLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver
+%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0d8b3zetszy48._.js?45:132:288) 
+[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is 
+true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real 
+<button> in the `render` prop, or set `nativeButton` to `false`.
+    at Button (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:1533:214)
+    at Profile (http://localhost:3000/_next/static/chunks/_1-jvpdzj4hrfj._.js:772:219)
+    at DashboardLayout (about://React/Server/C:%5CProjects%5CAssignment-10%5Cbechedao.com-client%5C.next%5Cdev%5Cserver
+%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0d8b3zetszy48._.js?45:132:288) 
+ GET /sign-in 200 in 270ms (next.js: 3ms, application-code: 267ms)
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase')
+    at onKeyDown (components/theme-provider.tsx:50:21)
+  48 |       }
+  49 |
+> 50 |       if (event.key.toLowerCase() !== "d") {
+     |                     ^
+  51 |         return
+  52 |       }
+  53 |
+ POST /api/auth/sign-in/email 200 in 359ms (next.js: 11ms, application-code: 347ms)
+ GET /api/auth/get-session 200 in 290ms (next.js: 1.6ms, application-code: 289ms)
+ GET /dashboard 200 in 298ms (next.js: 9ms, application-code: 288ms)
+ GET /dashboard 200 in 292ms (next.js: 1.4ms, application-code: 291ms)
+ POST /dashboard 200 in 1312ms (next.js: 4ms, application-code: 1308ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 1222ms lib/api/api.ts
+ POST /dashboard/admin 200 in 773ms (next.js: 4ms, application-code: 769ms)
+  ΓööΓöÇ ╞Æ getNotifications() in 629ms lib/api/api.ts
+ GET /dashboard/admin 200 in 2.1s (next.js: 618ms, application-code: 1527ms)
+ GET /dashboard/admin 200 in 2.4s (next.js: 2ms, application-code: 2.4s)
+ GET /api/auth/get-session 200 in 217ms (next.js: 16ms, application-code: 201ms)
+ GET / 200 in 4.6s (next.js: 46ms, application-code: 4.6s)
+ GET /api/auth/get-session 200 in 167ms (next.js: 8ms, application-code: 159ms)
+  Reload env: .env
+ GET /categories 200 in 61ms (next.js: 18ms, application-code: 43ms)
+ GET / 200 in 607ms (next.js: 292ms, application-code: 315ms)
+ GET /dashboard/user 200 in 1594ms (next.js: 55ms, application-code: 1539ms)
+  Reload env: .env
+ GET /categories 200 in 337ms (next.js: 120ms, application-code: 217ms)
+ GET / 200 in 556ms (next.js: 231ms, application-code: 325ms)
+ GET /dashboard/user 200 in 1514ms (next.js: 34ms, application-code: 1480ms)
+ GET /categories 200 in 146ms (next.js: 40ms, application-code: 106ms)
+ GET / 200 in 55ms (next.js: 10ms, application-code: 44ms)
+ GET /dashboard/user 200 in 1693ms (next.js: 200ms, application-code: 1493ms)
+ GET /api/auth/get-session 200 in 1311ms (next.js: 225ms, application-code: 1086ms)
+ GET /api/auth/get-session 200 in 166ms (next.js: 10ms, application-code: 156ms)
+Γ£ô Compiled in 3.8s
+ GET / 200 in 53ms (next.js: 4ms, application-code: 49ms)

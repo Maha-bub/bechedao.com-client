@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { ProfileAvatar } from "@/app/components/profile-avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,15 +19,6 @@ import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "cn"
 import { LogOut, User as UserIcon } from "lucide-react"
-
-function initials(name: string | null | undefined) {
-  return (name ?? "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("")
-}
 
 function roleLabel(role: string | null | undefined) {
   if (role === "seller") return "Seller"
@@ -100,12 +92,9 @@ export function Profile({ className }: { className?: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Account menu for ${user.name ?? user.email}`}
-        className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-semibold text-white outline-none transition-colors hover:bg-orange-600 focus-visible:ring-3 focus-visible:ring-ring/50",
-          className
-        )}
+        className={cn("rounded-full outline-none transition-colors hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50", className)}
       >
-        <span aria-hidden="true">{initials(user.name) || "?"}</span>
+        <ProfileAvatar image={user.image} name={user.name} email={user.email} className="size-9 text-xs" />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-60">
@@ -113,6 +102,7 @@ export function Profile({ className }: { className?: string }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-2 py-1.5">
             <span className="flex flex-col gap-0.5">
+              <ProfileAvatar image={user.image} name={user.name} email={user.email} className="mb-1 size-12 text-sm" />
               <span className="truncate text-sm font-semibold text-foreground">
                 {user.name || user.email}
               </span>
